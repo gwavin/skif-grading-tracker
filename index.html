@@ -88,7 +88,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.85rem}
 .chip-btn.nxt .ct small{color:var(--accent);font-weight:700}
 .dot{display:inline-block;width:22px;height:22px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.18)}
 .dot.sm{width:14px;height:14px}.dot.lg{width:38px;height:38px}
-.dot.blk{border-color:#000}
+.dot.blk{border-color:#000}.dot.wht{border-color:#b9ad9d}
 #panel{border:2px solid var(--accent);background:linear-gradient(180deg,#fff,#fff7f1);scroll-margin-top:10px}
 #panel h2{font-size:1.5rem;margin:0}
 .phead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
@@ -131,7 +131,7 @@ details.grp>summary .small{font-weight:400}
 <div class="chips" id="chips-kyu"></div>
 <div class="chips-h">Dan grades (black belt, counting up from 1st)</div>
 <div class="chips" id="chips-dan"></div>
-<p class="small">The colour on each button is the belt you get by passing that grade. Some clubs describe a grading by the belt you’re wearing going in, so if you already wear purple, you’re going for 4th Kyu.</p>
+<p class="small">The colour on each button is the belt you wear going into that grading. If you wear purple, you’re grading for 4th Kyu, and passing gives you your 1st brown belt.</p>
 <div id="coming"></div>
 </section>
 
@@ -143,7 +143,7 @@ details.grp>summary .small{font-weight:400}
 <ul>
 <li><b>Kyu</b> grades are the student belts. They <b>count down</b> from <b>9th Kyu</b> (beginner) to <b>1st Kyu</b>.</li>
 <li>Then <b>Dan</b> grades, the black belts, <b>count up</b> from <b>1st Dan</b> (Shodan).</li>
-<li>Colours (Irish club sites): beginners wear white, then yellow (9th), orange (8th), green (7th), blue (6th), purple (5th), then brown for 4th, 3rd and 2nd Kyu. <span class="small">Belt colours vary by club and organisation, so check with your instructor.</span> <span class="srcs">Sources: <a href="https://www.bushidokarate.ie/grading-information.php" target="_blank" rel="noopener noreferrer">Bushido KC</a>, <a href="https://mayfieldrenshukankarateclub.com/skif-grading-syllabus/" target="_blank" rel="noopener noreferrer">Mayfield Renshukan</a></span></li>
+<li>Colours, as the belt you wear going into each grading (Irish club sites): the 9th Kyu grading is in white, 8th Kyu in yellow, 7th Kyu in orange, 6th Kyu in green, 5th Kyu in blue, 4th Kyu in purple, then 3rd Kyu in 1st brown, and 2nd and 1st Kyu in 2nd or 3rd brown. Passing moves you to the next colour, and passing 1st Kyu brings the black belt of 1st Dan. <span class="small">Belt colours vary by club and organisation, so check with your instructor.</span> <span class="srcs">Sources: <a href="https://www.bushidokarate.ie/grading-information.php" target="_blank" rel="noopener noreferrer">Bushido KC</a>, <a href="https://mayfieldrenshukankarateclub.com/skif-grading-syllabus/" target="_blank" rel="noopener noreferrer">Mayfield Renshukan</a></span></li>
 </ul>
 </div>
 </section>
@@ -371,9 +371,9 @@ var SRC={
 };
 var BROWN="#7b4a2a";
 var BELT={
- k9:["Yellow","#f2c94c","Yellow belt"],k8:["Orange","#ee8b2c","Orange belt"],k7:["Green","#3f9a4f","Green belt"],k6:["Blue","#2f6fc0","Blue belt"],k5:["Purple","#7a4aa8","Purple belt"],
- k4:["Brown","#7b4a2a","1st brown belt"],k3:["Brown","#7b4a2a","2nd brown belt"],k2:["Brown","#7b4a2a","3rd brown belt"],k1:["Brown","#7b4a2a","3rd brown belt (already held)"],
- d1:["Black","#25201d","Black belt"],d2:["Black","#25201d","Black belt"],d3:["Black","#25201d","Black belt"],d4:["Black","#25201d","Black belt"],d5:["Black","#25201d","Black belt"],d6:["Black","#25201d","Black belt"]
+ k9:["White","#fbfbf7","White","Yellow"],k8:["Yellow","#f2c94c","Yellow","Orange"],k7:["Orange","#ee8b2c","Orange","Green"],k6:["Green","#3f9a4f","Green","Blue"],k5:["Blue","#2f6fc0","Blue","Purple"],
+ k4:["Purple","#7a4aa8","Purple","1st Brown"],k3:["Brown","#7b4a2a","1st Brown","2nd Brown"],k2:["Brown","#7b4a2a","2nd Brown","3rd Brown"],k1:["Brown","#7b4a2a","3rd Brown","Black (1st Dan)"],
+ d1:["Black","#25201d","Black","Black (2nd Dan)"],d2:["Black","#25201d","Black","Black (3rd Dan)"],d3:["Black","#25201d","Black","Black (4th Dan)"],d4:["Black","#25201d","Black","Black (5th Dan)"],d5:["Black","#25201d","Black","Black (6th Dan)"],d6:["Black","#25201d","Black",null]
 };
 var EXT={
  k9:{focus:"Good form in a strong, low front stance (head up, body straight, shoulders down), correct in-and-out footwork, and a powerful, fast lunge punch. Spirit, concentration and etiquette count too. Kata needs concentration and correct movement; kumite needs commitment and timing.",
@@ -426,7 +426,8 @@ rowById.r3.unclear="The PDF says “Examiner choice from No.1-4” without sayin
  setG("Sukui Uke","Scooping block.",null);
 })();
 
-var state={sel:store.get("skif.sel","k9"),next:store.get("skif.next",null),ticks:store.get("skif.ticks",{})};
+var state={sel:store.get("skif.sel","k4"),next:store.get("skif.next","k4"),ticks:store.get("skif.ticks",{})};
+if(state.next==="")state.next=null;
 (function(){var hs=(location.hash||"").replace("#","");if(hs&&gradeById[hs])state.sel=hs;if(!gradeById[state.sel])state.sel="k9";if(state.next&&!gradeById[state.next])state.next=null})();
 
 function srcLinks(keys){var s=h("span",{class:"srcs"},"Source"+(keys.length>1?"s":"")+": ");keys.forEach(function(k,i){if(i)s.appendChild(document.createTextNode(", "));s.appendChild(h("a",{href:SRC[k][1],target:"_blank",rel:"noopener noreferrer",text:SRC[k][0]}))});return s}
@@ -445,12 +446,13 @@ function rankText(g){
  if(g.n===1)return "Dan grade: your first black belt level (Shodan). Dan counts up from here.";
  return "Dan grade (black belt level), degree "+g.n+" of 6. Dan counts up from 1st Dan."
 }
+function wornLabel(b){return b[2]+" belt"}
 function beltLine(g){
- var b=BELT[g.id],nx=GRADES[gradeIdx[g.id]+1];
- if(g.type==="dan")return "Dan grades are black belt grades.";
- if(g.id==="k1")return "The sources list the 3rd brown belt for 2nd & 1st Kyu, so there’s no new colour at 1st Kyu. Black belt comes with 1st Dan.";
- var t="Pass this grade and you move to a "+b[2].toLowerCase()+". You wear it while working towards "+shortName(nx)+".";
- return t}
+ var b=BELT[g.id];
+ var t="You grade for "+shortName(g)+" wearing your "+wornLabel(b)+". ";
+ if(g.type==="dan")return b[3]?"Dan grades are black belt grades. Pass → "+b[3]+".":"Dan grades are black belt grades. 6th Dan is the last grade in the syllabus.";
+ if(!b[3])return t;
+ return t+"Pass → "+b[3].replace(" (1st Dan)","")+(g.id==="k1"?" (1st Dan)":"")+"."}
 function gradeData(g){var r=rowById[g.row];return{row:r,kata:g.kata||r.kata,kumite:g.kumite||r.kumite}}
 function tickKey(g,sec,i){return g.id+":"+sec+":"+i}
 function setTick(g,k,on){if(on)state.ticks[k]=1;else delete state.ticks[k];store.set("skif.ticks",state.ticks);updateProgress(g)}
@@ -499,8 +501,9 @@ function renderChips(){
  GRADES.forEach(function(g){
   var b=BELT[g.id];
   var chip=h("button",{class:"chip-btn"+(g.id===state.sel?" sel":"")+(g.id===state.next?" nxt":""),type:"button","aria-pressed":g.id===state.sel?"true":"false"});
-  chip.appendChild(h("span",{class:"dot"+(b[0]==="Black"?" blk":""),style:"background:"+b[1]}));
-  chip.appendChild(h("span",{class:"ct"},h("b",{text:shortName(g)}),h("small",{text:b[0]+(g.id===state.next?" · next":"")})));
+  chip.appendChild(h("span",{class:"dot"+(b[0]==="Black"?" blk":"")+(b[0]==="White"?" wht":""),style:"background:"+b[1]}));
+  chip.appendChild(h("span",{class:"ct"},h("b",{text:shortName(g)}),h("small",{text:b[2]+(g.id===state.next?" · next":"")})));
+  chip.setAttribute("aria-label",shortName(g)+", grading in "+wornLabel(b));
   chip.addEventListener("click",function(){select(g.id,true)});
   (g.type==="kyu"?kyu:dan).appendChild(chip)})}
 function renderComing(){
@@ -510,7 +513,7 @@ function renderComing(){
  el.appendChild(h("div",{class:"eyebrow",text:"Coming up"}));
  var row=h("div",{class:"cu"});
  for(var j=i;j<Math.min(i+4,GRADES.length);j++){(function(gg){var b=BELT[gg.id];
-  var a=h("button",{class:"cu-item",type:"button"},h("span",{class:"dot sm"+(b[0]==="Black"?" blk":""),style:"background:"+b[1]}),h("span",{text:(gg.id===state.next?"Next: ":"Then: ")+shortName(gg)}));
+  var a=h("button",{class:"cu-item",type:"button"},h("span",{class:"dot sm"+(b[0]==="Black"?" blk":"")+(b[0]==="White"?" wht":""),style:"background:"+b[1]}),h("span",{text:(gg.id===state.next?"Next: ":"Then: ")+shortName(gg)}));
   a.addEventListener("click",function(){select(gg.id,true)});row.appendChild(a)})(GRADES[j])}
  el.appendChild(row)}
 
@@ -518,8 +521,8 @@ function renderPanel(){
  var box=$("#panel");box.innerHTML="";
  var g=gradeById[state.sel],d=gradeData(g),row=d.row,b=BELT[g.id],ex=EXT[g.id]||{notes:[]};
  var head=h("div",{class:"phead"});
- head.appendChild(h("span",{class:"dot lg"+(b[0]==="Black"?" blk":""),style:"background:"+b[1]}));
- head.appendChild(h("div",null,h("div",{class:"eyebrow",text:g.type==="kyu"?"Kyu grade":"Dan grade"}),h("h2",{text:b[0]+" belt · "+g.name})));
+ head.appendChild(h("span",{class:"dot lg"+(b[0]==="Black"?" blk":"")+(b[0]==="White"?" wht":""),style:"background:"+b[1]}));
+ head.appendChild(h("div",null,h("div",{class:"eyebrow",text:g.type==="kyu"?"Kyu grade":"Dan grade"}),h("h2",{text:shortName(g)+" – grading in "+wornLabel(b)})));
  box.appendChild(head);
  box.appendChild(h("p",{class:"rank",text:rankText(g)}));
  box.appendChild(extNote(beltLine(g),g.id==="d1"||g.type==="dan"?["skia"]:["bushPage","mayf"]));
@@ -560,8 +563,8 @@ function renderPanel(){
  // prev/next nav
  var nav=h("div",{class:"gnav"});var i=gradeIdx[g.id];
  var p=GRADES[i-1],n=GRADES[i+1];
- if(p){var pb=h("button",{type:"button",class:"btn"},"← "+BELT[p.id][0]+" · "+shortName(p));pb.addEventListener("click",function(){select(p.id,true)});nav.appendChild(pb)}
- if(n){var nb2=h("button",{type:"button",class:"btn"},BELT[n.id][0]+" · "+shortName(n)+" →");nb2.addEventListener("click",function(){select(n.id,true)});nav.appendChild(nb2)}
+ if(p){var pb=h("button",{type:"button",class:"btn"},"← "+shortName(p)+" · "+BELT[p.id][2]);pb.addEventListener("click",function(){select(p.id,true)});nav.appendChild(pb)}
+ if(n){var nb2=h("button",{type:"button",class:"btn"},shortName(n)+" · "+BELT[n.id][2]+" →");nb2.addEventListener("click",function(){select(n.id,true)});nav.appendChild(nb2)}
  box.appendChild(nav);
  updateProgress(g)}
 

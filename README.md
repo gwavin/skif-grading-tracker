@@ -1,6 +1,6 @@
 # SKIF Ireland grading tracker
 
-A simple, no-dependency website for SKIF Ireland karate gradings. Tap a grade (shown as a belt-colour button) to see only that grade's requirements: kihon grouped by stance, kata, and kumite with the exact numbered sequences laid out underneath. Tick items as you practise them.
+A simple, no-dependency website for SKIF Ireland karate gradings. Tap a grade (shown as a button coloured by the belt you wear going into that grading, e.g. 4th Kyu in purple) to see only that grade's requirements: kihon grouped by stance, kata, and kumite with the exact numbered sequences laid out underneath. Tick items as you practise them.
 
 **Live site:** https://gwavin.github.io/skif-grading-tracker/ (add `#k5` to open a grade directly: `#k9` to `#k1`, `#d1` to `#d6`)
 
@@ -21,3 +21,7 @@ A simple, no-dependency website for SKIF Ireland karate gradings. Tap a grade (s
 Open `index.html` in a browser. No build step, dependencies or tracking. Your selected grade, "next grading" and ticks live in your browser's localStorage.
 
 An unofficial study aid. Check anything important with your instructor.
+
+## Belt colours
+
+Colours are the belt worn going into each grading, following Bushido Karate Club's labels: 9th Kyu white, 8th yellow, 7th orange, 6th green, 5th blue, 4th purple, 3rd 1st brown, 2nd and 1st Kyu 2nd or 3rd brown. Passing moves you to the next colour; passing 1st Kyu brings the black belt of 1st Dan. A first-time visitor opens on 4th Kyu.
