@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SKIF Ireland grading tracker</title>
-<meta name="description" content="What's coming up and what's required for each SKIF Ireland karate grading, in plain English.">
+<meta name="description" content="Pick a grade and see exactly what's required for it at a SKIF Ireland karate grading, in plain English.">
 <meta name="theme-color" content="#b4492d">
 <style>
 :root{--bg:#fbf6ee;--card:#fffdf9;--ink:#2b2320;--muted:#6f625b;--accent:#b4492d;--accent-soft:#f6e2d9;--green:#2f6f4f;--green-soft:#e1efe6;--line:#eadfd1;--gold:#f3e3b3}
@@ -77,58 +77,105 @@ input[type=search]{width:100%;font:inherit;padding:10px;border-radius:12px;borde
 .kv p{margin:2px 0}
 footer{margin-top:30px;color:var(--muted);font-size:.85rem}
 @media(min-width:600px){.wrap{padding-top:28px}header h1{font-size:1.8rem}}
+
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips-h{margin:12px 0 6px;font-size:.82rem;color:var(--muted);font-weight:600}
+.chip-btn{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 8px;cursor:pointer;color:var(--ink);min-height:52px}
+.chip-btn .ct{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.chip-btn .ct b{font-size:.92rem}
+.chip-btn .ct small{color:var(--muted);font-size:.74rem}
+.chip-btn.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.chip-btn.nxt .ct small{color:var(--accent);font-weight:700}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.18)}
+.dot.sm{width:14px;height:14px}.dot.lg{width:38px;height:38px}
+.dot.blk{border-color:#000}
+#panel{border:2px solid var(--accent);background:linear-gradient(180deg,#fff,#fff7f1);scroll-margin-top:10px}
+#panel h2{font-size:1.5rem;margin:0}
+.phead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.btn{font:inherit;background:#fff;border:1.5px solid #d8c9b8;border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.btn.on{background:var(--gold);border-color:#d9b94f}
+.gnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.gnav .btn{flex:1 1 150px}
+.extnote{background:#eef3fb;border-radius:12px;padding:8px 11px;margin:10px 0;font-size:.9rem;display:flex;gap:8px;align-items:flex-start}
+.extnote.nopad{background:none;padding:0;margin:4px 0 0}
+.extnote>span:nth-child(2){flex:1}
+.plus{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#3b62a8;color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.srcs{font-size:.8rem;color:var(--muted)}
+.srcs a{color:#2d4f90}
+.focus{margin:10px 0}
+.focus p{margin:4px 0 0}
+.chipline{margin:8px 0}
+#coming{margin:14px 0 0}
+.cu{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cu-item{display:flex;align-items:center;gap:6px;font:inherit;font-size:.86rem;background:#fff;border:1px solid #d8c9b8;border-radius:999px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+.seqbox h4{margin:12px 0 2px;font-size:.98rem}
+details.grp{background:#fff}
+details.grp>summary{font-weight:600;font-size:.95rem}
+details.grp>summary .small{font-weight:400}
+.seq dl{grid-template-columns:70px 1fr}
+.src-list{padding-left:18px;font-size:.88rem}
+.src-list li{margin:3px 0}
+.legend-ext{font-size:.86rem;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <h1>SKIF Ireland grading tracker</h1>
-<p>What’s coming up and what you need to know for it, in plain English. Based on the SKIF Ireland grading syllabus PDF.</p>
+<p>Tap a grade to see exactly what’s required for it. Requirements come from the SKIF Ireland grading syllabus PDF. A blue <span class="plus">+</span> marks extra info from outside the PDF, with its source.</p>
 </header>
 
-<section class="card picker">
-<label for="current">My current grade</label>
-<select id="current"></select>
-<p class="hint">Pick the grade you hold now. If you’re new, leave it on “Not graded yet”. Saved on this device only.</p>
+<section>
+<div class="eyebrow">Pick a grade</div>
+<div class="chips-h">Kyu grades (student belts, counting down from 9th to 1st)</div>
+<div class="chips" id="chips-kyu"></div>
+<div class="chips-h">Dan grades (black belt, counting up from 1st)</div>
+<div class="chips" id="chips-dan"></div>
+<p class="small">The colour on each button is the belt you get by passing that grade. Some clubs describe a grading by the belt you’re wearing going in, so if you already wear purple, you’re going for 4th Kyu.</p>
+<div id="coming"></div>
 </section>
 
-<section id="next" class="card"></section>
+<section id="panel" class="card"></section>
 
 <section>
 <h2>How the grade names work</h2>
 <div class="card explain">
 <ul>
-<li><b>Kyu</b> grades are the student grades. They <b>count down</b> from <b>9th Kyu</b> (beginner) to <b>1st Kyu</b>.</li>
-<li>After 1st Kyu comes <b>Dan</b>, the black belt grades. They <b>count up</b> from <b>1st Dan</b> (Shodan) to <b>6th Dan</b> (Rokudan) in this syllabus.</li>
-<li>So a smaller kyu number means you’re closer to black belt, and a bigger dan number means you’re further along it.</li>
-<li>Belt colours vary by club, and the PDF doesn’t give them, so check with your instructor.</li>
+<li><b>Kyu</b> grades are the student belts. They <b>count down</b> from <b>9th Kyu</b> (beginner) to <b>1st Kyu</b>.</li>
+<li>Then <b>Dan</b> grades, the black belts, <b>count up</b> from <b>1st Dan</b> (Shodan).</li>
+<li>Colours (Irish club sites): beginners wear white, then yellow (9th), orange (8th), green (7th), blue (6th), purple (5th), then brown for 4th, 3rd and 2nd Kyu. <span class="small">Belt colours vary by club and organisation, so check with your instructor.</span> <span class="srcs">Sources: <a href="https://www.bushidokarate.ie/grading-information.php" target="_blank" rel="noopener noreferrer">Bushido KC</a>, <a href="https://mayfieldrenshukankarateclub.com/skif-grading-syllabus/" target="_blank" rel="noopener noreferrer">Mayfield Renshukan</a></span></li>
 </ul>
-<div class="ladder" id="ladder"></div>
-<div class="legend">Light boxes are kyu grades and dark boxes are dan grades. Green outline is your grade. Orange outline is your next grading.</div>
 </div>
 </section>
 
 <section>
-<h2>Full syllabus as shared</h2>
-<p class="small">Every grade in the PDF’s order and wording. Tap a grade to open it. Shared rows (9th/8th Kyu and 2nd/1st Kyu) are kept together, with the differences spelled out.</p>
-<div id="full"></div>
-</section>
-
-<section>
-<h2>Kumite syllabus: the numbered sequences</h2>
-<p class="small">Pages 5 and 6 of the PDF. When a grade says “No.1 &amp; No.2”, these are the sequences it means.</p>
-<div id="refs"></div>
+<h2>Good to know about gradings</h2>
+<details><summary>What clubs say about timing and format</summary><div class="body">
+<div class="extnote"><span class="plus">+</span><span>Bushido Karate Club says grading isn’t based on time: your instructor invites you when you’re ready. National SKIF Ireland gradings are usually held twice a year (April/May and October/November) with SKIF headquarters examiners, and clubs also grade through the year. <span class="srcs">Source: <a href="https://www.bushidokarate.ie/grading-information.php" target="_blank" rel="noopener noreferrer">Bushido KC</a></span></span></div>
+<div class="extnote"><span class="plus">+</span><span>At a national grading you usually go through separate tables for kihon, kumite and kata. At a club grading it’s one table. <span class="srcs">Source: <a href="https://www.bushidokarate.ie/grading-information.php" target="_blank" rel="noopener noreferrer">Bushido KC</a></span></span></div>
+<div class="extnote"><span class="plus">+</span><span>Mayfield Renshukan says the time between gradings differs for each person. It advises practising every movement forwards and backwards and on both sides, and being ready for the examiner to ask for extra techniques. <span class="srcs">Source: <a href="https://mayfieldrenshukankarateclub.com/skif-grading-syllabus/" target="_blank" rel="noopener noreferrer">Mayfield Renshukan</a></span></span></div>
+<p class="small">I couldn’t find a published SKIF Ireland minimum time between kyu gradings. The PDF gives none either.</p>
+</div></details>
 </section>
 
 <section>
 <h2>Japanese terms in the syllabus</h2>
 <input type="search" id="glq" placeholder="Search terms, e.g. gyaku, kick, stance" aria-label="Search terms">
 <div class="card"><dl class="gl" id="gl"></dl></div>
-<p class="small">These are short everyday meanings to help you read the syllabus. Not every technique name is listed, and your instructor’s demonstration always wins.</p>
+<p class="small">Short everyday meanings to help you read the syllabus. Not every technique name is listed, and your instructor’s demonstration always wins.</p>
+</section>
+
+<section>
+<h2>Full syllabus as shared</h2>
+<p class="small">The PDF’s grades in its own order and wording, with the shared 9th/8th and 2nd/1st Kyu rows kept together.</p>
+<div id="full"></div>
 </section>
 
 <footer>
-<p>An unofficial study aid. The syllabus content is transcribed from the SKIF Ireland grading syllabus PDF, so check anything important with your instructor. No tracking, no accounts. Your grade and ticks are stored only in this browser.</p>
+<p><b>Sources used for the + notes</b></p>
+<ul class="src-list" id="sources"></ul>
+<p>Where sources disagree: the Irish club sites agree with each other on belt colours, but other Shotokan organisations use different schemes (for example Shotokan Karate International Australia has 10 kyu grades). Always check with your instructor.</p>
+<p>An unofficial study aid. The syllabus content is transcribed from the SKIF Ireland grading syllabus PDF, which stays the authority for requirements. No tracking, no accounts. Your selections and ticks are stored only in this browser.</p>
 </footer>
 </div>
 <script>
@@ -311,89 +358,181 @@ var GLOSSARY=[
 ];
 
 
+
+
+var SRC={
+ bushPage:["Bushido Karate Club, grading information","https://www.bushidokarate.ie/grading-information.php"],
+ bushPdf:["Bushido Karate Club, syllabus copy (PDF)","https://www.bushidokarate.ie/syllabus.pdf"],
+ mayf:["Mayfield Renshukan Karate Club, SKIF grading syllabus","https://mayfieldrenshukankarateclub.com/skif-grading-syllabus/"],
+ skifeu:["SKIF Europe, dan grading rules","https://skifeu.com/152620774/152620789"],
+ king:["King’s Kung-Fu (quoting Wikipedia’s list of Shotokan techniques)","https://kingskungfu.com/techniques/nami-ashi-a-k-a-nami-gaeshi/"],
+ skia:["Shotokan Karate International Australia, belt system","https://www.shotokankarate.com.au/about/belt-system"],
+ insig:["Uniform Insignia encyclopaedia, Shotokan karate","https://www.uniforminsignia.net/international/shotokan-karate/"]
+};
+var BROWN="#7b4a2a";
+var BELT={
+ k9:["Yellow","#f2c94c","Yellow belt"],k8:["Orange","#ee8b2c","Orange belt"],k7:["Green","#3f9a4f","Green belt"],k6:["Blue","#2f6fc0","Blue belt"],k5:["Purple","#7a4aa8","Purple belt"],
+ k4:["Brown","#7b4a2a","1st brown belt"],k3:["Brown","#7b4a2a","2nd brown belt"],k2:["Brown","#7b4a2a","3rd brown belt"],k1:["Brown","#7b4a2a","3rd brown belt (already held)"],
+ d1:["Black","#25201d","Black belt"],d2:["Black","#25201d","Black belt"],d3:["Black","#25201d","Black belt"],d4:["Black","#25201d","Black belt"],d5:["Black","#25201d","Black belt"],d6:["Black","#25201d","Black belt"]
+};
+var EXT={
+ k9:{focus:"Good form in a strong, low front stance (head up, body straight, shoulders down), correct in-and-out footwork, and a powerful, fast lunge punch. Spirit, concentration and etiquette count too. Kata needs concentration and correct movement; kumite needs commitment and timing.",
+  notes:[{t:"Two SKIF Ireland club sites list Gohon Kumite for both 9th and 8th Kyu. Bushido’s copy of the syllabus spells it out as No.1 Jodan and No.2 Chudan, which matches the Gohon sequences below.",s:["bushPdf","mayf"]}]},
+ k8:{focus:"Everything from 9th Kyu, plus attention to hip rotation on blocks, a strong hikite (the pulling hand), timing and kime (focus). Kata should be smoother and more fluid, and kumite should show better body connection, speed and the correct target.",
+  notes:[{t:"Gohon Kumite is listed for 8th Kyu on both club sites, with No.1 Jodan and No.2 Chudan.",s:["bushPdf","mayf"]}]},
+ k7:{focus:"Introduces combinations of blocks and counters and two new kicks, the roundhouse and the side thrust. Examiners look for timing and focus, a strong front stance, good hip rotation and the ability to move in back stance and kiba dachi.",
+  notes:[{t:"Bushido’s copy of the syllabus says Sanbon Kumite No.1 & No.2 is the left side only at 7th Kyu. The PDF doesn’t say which side.",s:["bushPdf","bushPage"]}]},
+ k6:{focus:"As 7th Kyu with more fluid technique, better timing and more coil and recoil on kicks. Stamina, breathing, target and mental control are assessed. Kumite is the same as 7th Kyu but from both sides.",
+  notes:[{t:"Mayfield and Bushido both say the kumite is the same as 7th Kyu but done on both the left and the right side. This agrees with the PDF.",s:["mayf","bushPage"]}]},
+ k5:{focus:"Combinations grow to three techniques, which need timing or rhythm and changes of stance with hip rotation. Ren geri (double kicks) are introduced. Kumite uses tai sabaki (moving to avoid an attack) and maai (correct distance) with blocks and counters, and zanshin (a calm but alert mind) is assessed.",
+  notes:[{t:"Bushido’s copy of the syllabus says Kihon Ippon Kumite at 5th Kyu is the candidate’s choice on the left side only. The PDF doesn’t say which side.",s:["bushPdf","bushPage"]},
+         {t:"Mae Geri Rengeri is described as two kicks in one sequence, at different heights.",s:["bushPdf"]}]},
+ k4:{focus:"Same kihon as 5th Kyu with more stamina, clearer technique and stronger kicks. Kokutsu dachi and kiba dachi should be much improved. Kumite is the same as 5th Kyu with smoother actions, better timing, distance and focus.",
+  notes:[{t:"Both club sites list Kihon Ippon Kumite on the left and right side at 4th Kyu. This agrees with the PDF.",s:["bushPdf","bushPage"]}]},
+ k3:{focus:"Goes back to single basic techniques done with correct form, body connection, speed, power, timing and kime. Ushiro geri is new. The kata, Tekki Shodan, moves side to side and needs a strong, low kiba dachi. Kumite attacks and defences are the same as 4th Kyu, on both sides.",
+  notes:[{t:"Three sources repeat the same “examiner choice from No.1-4” wording and none say which list the numbers refer to. Mayfield only adds that the attacks and defences are the same as 4th Kyu. Ask your instructor.",s:["mayf","bushPage","bushPdf"]}]},
+ k2:{focus:"In addition to 3rd Kyu: correct body dynamics with speed, power and kime in combinations that use kicks and punches. Balance, breathing and stamina are assessed. Jiyu Ippon is semi-free sparring where you put the earlier kumite teaching together in a practical way.",
+  notes:[{t:"Bushido’s copy of the syllabus describes Nami Ashi as a foot strike from horse stance, as in Tekki Shodan.",s:["bushPdf"]}]},
+ k1:{focus:"You should show a full understanding of body dynamics in the fundamental movements and execute each technique with proper application.",notes:[]},
+ d1:{focus:"The level where the karateka has mastered the basic techniques, the basic kata, and basic and advanced prearranged kumite, with correct form, speed, focus, timing and control.",
+  notes:[{t:"SKIF Europe’s guidelines from SKIF headquarters suggest at least 6 months between 1st Kyu and 1st Dan. Minimum times are set nationally, and I couldn’t find SKIF Ireland’s own figure.",s:["skifeu"]}]},
+ d2:{notes:[{t:"SKIF Europe’s guidelines suggest at least 1 year between 1st Dan and 2nd Dan. They’re set nationally, so check SKIF Ireland.",s:["skifeu"]}]},
+ d3:{notes:[{t:"SKIF Europe’s guidelines suggest at least 3 years between 2nd Dan and 3rd Dan. They’re set nationally, so check SKIF Ireland.",s:["skifeu"]}]},
+ d4:{notes:[{t:"SKIF Europe’s guidelines suggest at least 4 years between 3rd Dan and 4th Dan, and a minimum age of 25. They’re set nationally, so check SKIF Ireland.",s:["skifeu"]}]},
+ d5:{notes:[{t:"SKIF Europe’s guidelines suggest at least 5 years between 4th Dan and 5th Dan, and a minimum age of 31. They’re set nationally, so check SKIF Ireland.",s:["skifeu"]}]},
+ d6:{notes:[{t:"SKIF Europe’s guidelines suggest at least 6 years between 5th Dan and 6th Dan, and a minimum age of 38. They’re set nationally, so check SKIF Ireland.",s:["skifeu"]}]}
+};
+
+
 function $(s){return document.querySelector(s)}
 function h(tag,attrs){var e=document.createElement(tag);if(attrs){for(var k in attrs){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else if(k==="on"){for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev])}else e.setAttribute(k,attrs[k])}}
  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==="string"?document.createTextNode(c):c)}return e}
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var rowById={};ROWS.forEach(function(r){rowById[r.id]=r});
-var gradeIdx={};GRADES.forEach(function(g,i){gradeIdx[g.id]=i});
-var state={current:store.get("skif.current","none"),ticks:store.get("skif.ticks",{})};
-if(state.current!=="none"&&!(state.current in gradeIdx))state.current="none";
-function nextOf(cur){var i=cur==="none"?0:gradeIdx[cur]+1;return GRADES[i]||null}
+var gradeById={},gradeIdx={};GRADES.forEach(function(g,i){gradeById[g.id]=g;gradeIdx[g.id]=i});
+// unify: external clarifications replace the old "unclear" flags where sources settle them
+delete rowById.r98.unclear;
+rowById.r3.unclear="The PDF says “Examiner choice from No.1-4” without saying which list of numbers (for example Jodan 1-4). Shown as written.";
+// glossary updates from outside sources
+(function(){
+ function setG(term,meaning,srcKeys){for(var i=0;i<GLOSSARY.length;i++){if(GLOSSARY[i][0]===term){GLOSSARY[i]=[term,meaning,srcKeys];return}}GLOSSARY.push([term,meaning,srcKeys])}
+ setG("Nami Ashi","A foot technique done from Kiba Dachi, as in the kata Tekki Shodan. Bushido Karate Club’s copy of the syllabus calls it a “foot strike from horse stance”. Wikipedia’s list of Shotokan techniques calls it a “leg snapping wave block”. Ask your instructor to show you the SKIF version.",["bushPdf","king"]);
+ setG("Rengeri","Two kicks in one sequence, at different heights (for example Mae Geri Rengeri).",["bushPdf","mayf"]);
+ setG("Kizami Zuki","A quick jab with the front hand, described by Bushido’s notes as a same-hand face punch.",["bushPdf"]);
+ setG("Mae Geri","Front kick.",["bushPdf"]);
+ setG("Yoko Geri Keage","Side snap kick.",["bushPdf"]);
+ setG("Yoko Geri Kekomi","Side thrust kick.",["bushPdf"]);
+ setG("Oi-zuki","Lunge punch: step forward and punch to the face.",["bushPdf"]);
+ setG("Sukui Uke","Scooping block.",null);
+})();
+
+var state={sel:store.get("skif.sel","k9"),next:store.get("skif.next",null),ticks:store.get("skif.ticks",{})};
+(function(){var hs=(location.hash||"").replace("#","");if(hs&&gradeById[hs])state.sel=hs;if(!gradeById[state.sel])state.sel="k9";if(state.next&&!gradeById[state.next])state.next=null})();
+
+function srcLinks(keys){var s=h("span",{class:"srcs"},"Source"+(keys.length>1?"s":"")+": ");keys.forEach(function(k,i){if(i)s.appendChild(document.createTextNode(", "));s.appendChild(h("a",{href:SRC[k][1],target:"_blank",rel:"noopener noreferrer",text:SRC[k][0]}))});return s}
+function extNote(t,keys){return h("div",{class:"extnote"},h("span",{class:"plus",title:"Extra information from outside the PDF",text:"+"}),h("span",null,t+" ",srcLinks(keys)))}
+function chipLabel(g){var b=BELT[g.id];return b[0]+" · "+(g.type==="kyu"?g.n+ordSuffix(g.n)+" Kyu":g.n+ordSuffix(g.n)+" Dan")}
+function ordSuffix(n){return n===1?"st":n===2?"nd":n===3?"rd":"th"}
+function shortName(g){return g.type==="kyu"?g.n+ordSuffix(g.n)+" Kyu":g.n+ordSuffix(g.n)+" Dan"}
+
 function rankText(g){
  if(g.type==="kyu"){
-  var s="Kyu grade (a student level). Step "+(10-g.n)+" of 9 kyu grades. ";
-  if(g.n===9)s="Kyu grade, and the first grade: this is where beginners start. ";
-  if(g.n===1)s="Kyu grade, and the last one before black belt (step 9 of 9). ";
-  return s+"Kyu counts down, so a smaller number is closer to black belt. 1st Dan (black belt) is "+g.n+(g.n===1?" grading":" gradings")+" away, counting this one."
+  var s="Kyu grade (a student level). Step "+(10-g.n)+" of 9. ";
+  if(g.n===9)s="Kyu grade and the first one: this is where beginners start. ";
+  if(g.n===1)s="Kyu grade and the last one before black belt (step 9 of 9). ";
+  return s+"Kyu counts down, so a smaller number is closer to black belt. 1st Dan is "+g.n+(g.n===1?" grading":" gradings")+" away, counting this one."
  }
  if(g.n===1)return "Dan grade: your first black belt level (Shodan). Dan counts up from here.";
  return "Dan grade (black belt level), degree "+g.n+" of 6. Dan counts up from 1st Dan."
 }
+function beltLine(g){
+ var b=BELT[g.id],nx=GRADES[gradeIdx[g.id]+1];
+ if(g.type==="dan")return "Dan grades are black belt grades.";
+ if(g.id==="k1")return "The sources list the 3rd brown belt for 2nd & 1st Kyu, so there’s no new colour at 1st Kyu. Black belt comes with 1st Dan.";
+ var t="Pass this grade and you move to a "+b[2].toLowerCase()+". You wear it while working towards "+shortName(nx)+".";
+ return t}
 function gradeData(g){var r=rowById[g.row];return{row:r,kata:g.kata||r.kata,kumite:g.kumite||r.kumite}}
 function tickKey(g,sec,i){return g.id+":"+sec+":"+i}
-function seqCard(s,hl,showG){
+function setTick(g,k,on){if(on)state.ticks[k]=1;else delete state.ticks[k];store.set("skif.ticks",state.ticks);updateProgress(g)}
+function totalItems(g){var d=gradeData(g);var n=0;if(d.row.kihon)d.row.kihon.forEach(function(s){n+=s[1].length});else n+=1;return n+d.kata.length+d.kumite.length}
+function doneItems(g){var n=0;for(var k in state.ticks)if(k.indexOf(g.id+":")===0)n++;return n}
+function updateProgress(g){var t=totalItems(g),d=doneItems(g);var el=$("#prog-text");if(el)el.textContent=d+" of "+t+" practised";var b=$("#prog-bar");if(b)b.style.width=(t?100*d/t:0)+"%"}
+function tickList(g,sec,items){
+ var ul=h("ul",{class:"ticks"});
+ items.forEach(function(txt,i){var k=tickKey(g,sec,i);var cb=h("input",{type:"checkbox"});cb.checked=!!state.ticks[k];
+  cb.addEventListener("change",function(){setTick(g,k,cb.checked)});
+  ul.appendChild(h("li",null,h("label",null,cb,h("span",{text:txt}))))});
+ return ul}
+
+function seqCard(s,hl,grouped){
  var r=h("div",{class:"seq"+(hl?" hl":"")});
- var title=(s.g?s.g+" ":"No. ")+(s.g?"No. ":"")+s.no;
+ var title=grouped?"No. "+s.no:"No. "+s.no;
  var t=h("div",{class:"no",text:title});if(hl)t.appendChild(h("span",{class:"tag",text:"Needed at this grade"}));
  r.appendChild(t);
  var dl=h("dl");
  if(s.a){dl.appendChild(h("dt",{text:"Attack"}));dl.appendChild(h("dd",{text:s.a}))}
- else if(s.g){dl.appendChild(h("dt",{text:"Attack"}));dl.appendChild(h("dd",{text:s.g}))}
  dl.appendChild(h("dt",{text:"Response"}));dl.appendChild(h("dd",{text:s.r}));
  dl.appendChild(h("dt",{text:"Counter"}));dl.appendChild(h("dd",{text:s.c}));
  r.appendChild(dl);return r}
+// inline sequences: always shown open
+function seqInline(key,hl,label){
+ var ref=REFS[key];var box=h("div",{class:"seqbox"});
+ box.appendChild(h("h4",{text:(label?label+": ":"")+ref.title}));
+ box.appendChild(h("p",{class:"small",text:"Exactly as in the SKIF Kumite Syllabus (PDF page "+ref.pdfPage+")."}));
+ var groups=[],map={};
+ ref.seqs.forEach(function(s){var g=s.g||"";if(!(g in map)){map[g]=[];groups.push(g)}map[g].push(s)});
+ groups.forEach(function(g){
+  var list=map[g];
+  if(!g){list.forEach(function(s){box.appendChild(seqCard(s,hl&&hl.indexOf(s.no)>=0,false))});return}
+  var d=h("details",{class:"grp"});d.open=true;
+  d.appendChild(h("summary",null,h("span",{text:"Attack: "+g}),h("span",{class:"small",text:list.length+" sequences"})));
+  var b=h("div",{class:"body"});list.forEach(function(s){b.appendChild(seqCard(s,false,true))});d.appendChild(b);box.appendChild(d)});
+ return box}
 function refBlock(key,hl,label,open){
- var ref=REFS[key];var d=h("details",{id:"ref-"+key+(label?"-x":"")});if(open)d.open=true;
+ var ref=REFS[key];var d=h("details");if(open)d.open=true;
  d.appendChild(h("summary",{text:(label?label+": ":"")+ref.title}));
- var b=h("div",{class:"body"});
- b.appendChild(h("p",{class:"small",text:"Exactly as in the SKIF Kumite Syllabus (PDF page "+ref.pdfPage+")."}));
- var last=null;
- ref.seqs.forEach(function(s){
-  if(s.g&&s.g!==last){b.appendChild(h("h3",{text:"Attack: "+s.g}));last=s.g}
-  var on=hl&&hl.indexOf(s.no)>=0&&!s.g;
-  b.appendChild(seqCard(s,on))});
+ var b=h("div",{class:"body"});b.appendChild(seqInline(key,hl,null));
  d.appendChild(b);return d}
-function gradeLabelRow(row){return row.title}
 
-function renderPicker(){
- var sel=$("#current");sel.innerHTML="";
- sel.appendChild(h("option",{value:"none",text:"Not graded yet (beginner)"}));
- GRADES.forEach(function(g){sel.appendChild(h("option",{value:g.id,text:g.name}))});
- sel.value=state.current;
- sel.onchange=function(){state.current=sel.value;store.set("skif.current",state.current);renderAll()}}
+function renderChips(){
+ var kyu=$("#chips-kyu"),dan=$("#chips-dan");kyu.innerHTML="";dan.innerHTML="";
+ GRADES.forEach(function(g){
+  var b=BELT[g.id];
+  var chip=h("button",{class:"chip-btn"+(g.id===state.sel?" sel":"")+(g.id===state.next?" nxt":""),type:"button","aria-pressed":g.id===state.sel?"true":"false"});
+  chip.appendChild(h("span",{class:"dot"+(b[0]==="Black"?" blk":""),style:"background:"+b[1]}));
+  chip.appendChild(h("span",{class:"ct"},h("b",{text:shortName(g)}),h("small",{text:b[0]+(g.id===state.next?" · next":"")})));
+  chip.addEventListener("click",function(){select(g.id,true)});
+  (g.type==="kyu"?kyu:dan).appendChild(chip)})}
+function renderComing(){
+ var el=$("#coming");el.innerHTML="";
+ if(!state.next){return}
+ var i=gradeIdx[state.next];var g=GRADES[i];
+ el.appendChild(h("div",{class:"eyebrow",text:"Coming up"}));
+ var row=h("div",{class:"cu"});
+ for(var j=i;j<Math.min(i+4,GRADES.length);j++){(function(gg){var b=BELT[gg.id];
+  var a=h("button",{class:"cu-item",type:"button"},h("span",{class:"dot sm"+(b[0]==="Black"?" blk":""),style:"background:"+b[1]}),h("span",{text:(gg.id===state.next?"Next: ":"Then: ")+shortName(gg)}));
+  a.addEventListener("click",function(){select(gg.id,true)});row.appendChild(a)})(GRADES[j])}
+ el.appendChild(row)}
 
-function tickList(g,sec,items,counter){
- var ul=h("ul",{class:"ticks"});
- items.forEach(function(txt,i){
-  var k=tickKey(g,sec,i);
-  var cb=h("input",{type:"checkbox"});cb.checked=!!state.ticks[k];
-  cb.addEventListener("change",function(){if(cb.checked)state.ticks[k]=1;else delete state.ticks[k];store.set("skif.ticks",state.ticks);updateProgress(g)});
-  cb.setAttribute("data-k",k);
-  ul.appendChild(h("li",null,h("label",null,cb,h("span",{text:txt}))))});
- return ul}
-function totalItems(g){var d=gradeData(g);var n=0;if(d.row.kihon)d.row.kihon.forEach(function(s){n+=s[1].length});else n+=1;return n+d.kata.length+d.kumite.length}
-function doneItems(g){var n=0;for(var k in state.ticks)if(k.indexOf(g.id+":")===0)n++;return n}
-function updateProgress(g){var t=totalItems(g),d=doneItems(g);var el=$("#prog-text");if(el)el.textContent=d+" of "+t+" practised";var b=$("#prog-bar");if(b)b.style.width=(t?100*d/t:0)+"%"}
-
-function renderNext(){
- var box=$("#next");box.innerHTML="";
- var g=nextOf(state.current);
- if(!g){box.className="card";box.appendChild(h("h2",{text:"You’ve reached the top of this syllabus"}));box.appendChild(h("p",{text:"6th Dan (Rokudan) is the last grade in the SKIF Ireland syllabus PDF, so there is no next grading to show."}));return}
- box.className="card next";
- var d=gradeData(g),row=d.row;
- box.appendChild(h("div",{class:"eyebrow",text:"Next grading"}));
- box.appendChild(h("h2",{text:g.name}));
+function renderPanel(){
+ var box=$("#panel");box.innerHTML="";
+ var g=gradeById[state.sel],d=gradeData(g),row=d.row,b=BELT[g.id],ex=EXT[g.id]||{notes:[]};
+ var head=h("div",{class:"phead"});
+ head.appendChild(h("span",{class:"dot lg"+(b[0]==="Black"?" blk":""),style:"background:"+b[1]}));
+ head.appendChild(h("div",null,h("div",{class:"eyebrow",text:g.type==="kyu"?"Kyu grade":"Dan grade"}),h("h2",{text:b[0]+" belt · "+g.name})));
+ box.appendChild(head);
  box.appendChild(h("p",{class:"rank",text:rankText(g)}));
- var chips=h("div");
- chips.appendChild(h("span",{class:"chip",text:g.type==="kyu"?"Kyu grade":"Dan grade (black belt)"}));
- if(row.shared)chips.appendChild(h("span",{class:"chip green",text:"Shared row in the PDF with "+row.title.replace(g.name,"").replace(" & ","")}));
- box.appendChild(chips);
+ box.appendChild(extNote(beltLine(g),g.id==="d1"||g.type==="dan"?["skia"]:["bushPage","mayf"]));
+ var nb=h("button",{class:"btn"+(state.next===g.id?" on":""),type:"button",text:state.next===g.id?"★ This is my next grading (tap to clear)":"☆ Mark as my next grading"});
+ nb.addEventListener("click",function(){state.next=state.next===g.id?null:g.id;store.set("skif.next",state.next);renderChips();renderComing();renderPanel()});
+ box.appendChild(nb);
+ if(row.shared)box.appendChild(h("div",{class:"chipline"},h("span",{class:"chip green",text:"Shared row in the PDF with "+row.title.replace(g.name,"").replace(" & ","")})));
  if(g.diff){var df=h("div",{class:"diff"});df.appendChild(h("b",{text:row.shared?"What differs in this grade:":"Good to know:"}));var ul=h("ul");g.diff.forEach(function(t){ul.appendChild(h("li",{text:t}))});df.appendChild(ul);box.appendChild(df)}
  if(row.unclear)box.appendChild(h("div",{class:"note",text:"Unclear in the PDF: "+row.unclear}));
- var pg=h("div",null,h("div",{class:"progress"},h("i",{id:"prog-bar"})),h("div",{class:"small",id:"prog-text"}));
- box.appendChild(h("p",{class:"small",text:"What you need to show. Tick items as you practise them (saved on this device only)."}));
- box.appendChild(pg);
+ ex.notes.forEach(function(n){box.appendChild(extNote(n.t,n.s))});
+ if(ex.focus)box.appendChild(h("div",{class:"focus"},h("b",{text:"What examiners look for"}),h("p",{text:ex.focus}),h("div",{class:"extnote nopad"},h("span",{class:"plus",text:"+"}),h("span",null,"Short summary of one club’s notes on the SKIF Ireland syllabus. ",srcLinks(["mayf"])))));
+ box.appendChild(h("p",{class:"small",text:"The requirements below are from the PDF. Tick items as you practise them (saved on this device only)."}));
+ box.appendChild(h("div",null,h("div",{class:"progress"},h("i",{id:"prog-bar"})),h("div",{class:"small",id:"prog-text"})));
  // kihon
  var rk=h("div",{class:"req"});rk.appendChild(h("h3",{text:"Kihon (basics)"}));
  if(row.kihon){
@@ -403,50 +542,50 @@ function renderNext(){
    rk.appendChild(h("div",{class:"stance",text:st[0].replace(/:$/,"")}));
    var ul=h("ul",{class:"ticks"});
    st[1].forEach(function(t){var k=tickKey(g,"kihon",idx++);var cb=h("input",{type:"checkbox"});cb.checked=!!state.ticks[k];
-    cb.addEventListener("change",function(){if(cb.checked)state.ticks[k]=1;else delete state.ticks[k];store.set("skif.ticks",state.ticks);updateProgress(g)});
+    cb.addEventListener("change",function(){setTick(g,k,cb.checked)});
     ul.appendChild(h("li",null,h("label",null,cb,h("span",{text:t}))))});
    rk.appendChild(ul)})
  }else{rk.appendChild(tickList(g,"kihon",[row.kihonText]))}
  box.appendChild(rk);
- // kata
  var rt=h("div",{class:"req"});rt.appendChild(h("h3",{text:"Kata (patterns)"}));rt.appendChild(tickList(g,"kata",d.kata));box.appendChild(rt);
- // kumite
  var rm=h("div",{class:"req"});rm.appendChild(h("h3",{text:"Kumite (sparring)"}));rm.appendChild(tickList(g,"kumite",d.kumite));
- if(row.ref){rm.appendChild(refBlock(row.ref,row.hl,row.refLabel||"See the exact sequences",false));
-  if(row.hl&&row.hl.length)rm.appendChild(h("p",{class:"small",text:"“No."+row.hl.join(" & No.")+"” means those numbered sequences in the list above. Open it to see the attack, response and counter for each."}))}
+ if(row.ref){
+  if(row.hl&&row.hl.length)rm.appendChild(h("p",{class:"small",text:"“No."+row.hl.join(" & No.")+"” means the numbered sequences below."}));
+  rm.appendChild(seqInline(row.ref,row.hl,row.refLabel||null))}
  box.appendChild(rm);
- var rs=h("div",{class:"req"});rs.appendChild(h("button",{class:"link",on:{click:function(){for(var k in state.ticks)if(k.indexOf(g.id+":")===0)delete state.ticks[k];store.set("skif.ticks",state.ticks);renderNext()}},text:"Clear my ticks for this grade"}));
- rs.appendChild(h("p",{class:"small",text:"The PDF doesn’t give belt colours, minimum training times or grading dates, so none are shown. Your instructor will confirm those."}));
+ var rs=h("div",{class:"req"});
+ rs.appendChild(h("button",{class:"link",type:"button",on:{click:function(){for(var k in state.ticks)if(k.indexOf(g.id+":")===0)delete state.ticks[k];store.set("skif.ticks",state.ticks);renderPanel()}},text:"Clear my ticks for this grade"}));
+ rs.appendChild(h("p",{class:"small",text:"The PDF gives no minimum training times or grading dates. Your instructor will confirm those."}));
  box.appendChild(rs);
- // after that
- var n2=nextOf(g.id);
- if(n2){var d2=gradeData(n2);var t=h("div",{class:"then"});
-  t.appendChild(h("div",{class:"small",text:"After that"}));t.appendChild(h("b",{text:n2.name}));
-  t.appendChild(h("div",{class:"small",text:rankText(n2).split(". ")[0].replace(/\.$/,"")+"."}));
-  t.appendChild(h("div",{text:"Kata: "+d2.kata.join(" ")}));
-  t.appendChild(h("div",{text:"Kumite: "+d2.kumite[0]}));
-  t.appendChild(h("button",{class:"link",on:{click:function(){var el=document.getElementById("row-"+n2.row);if(el){el.open=true;el.scrollIntoView({behavior:"smooth"})}}},text:"See "+n2.name+" in the full syllabus"}));
-  box.appendChild(t)}
+ // prev/next nav
+ var nav=h("div",{class:"gnav"});var i=gradeIdx[g.id];
+ var p=GRADES[i-1],n=GRADES[i+1];
+ if(p){var pb=h("button",{type:"button",class:"btn"},"← "+BELT[p.id][0]+" · "+shortName(p));pb.addEventListener("click",function(){select(p.id,true)});nav.appendChild(pb)}
+ if(n){var nb2=h("button",{type:"button",class:"btn"},BELT[n.id][0]+" · "+shortName(n)+" →");nb2.addEventListener("click",function(){select(n.id,true)});nav.appendChild(nb2)}
+ box.appendChild(nav);
  updateProgress(g)}
 
-function renderLadder(){
- var el=$("#ladder");el.innerHTML="";
- var nx=nextOf(state.current);
- GRADES.forEach(function(g){var c="step"+(g.type==="dan"?" dan":"")+(g.id===state.current?" cur":"")+(nx&&g.id===nx.id?" nxt":"");
-  el.appendChild(h("div",{class:c,text:g.type==="kyu"?g.n+" Kyu":g.n+" Dan"}))})}
+function select(id,scroll){
+ state.sel=id;store.set("skif.sel",id);
+ try{history.replaceState(null,"","#"+id)}catch(e){}
+ renderChips();renderPanel();renderFull();
+ if(scroll){var el=$("#panel");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}}
 
 function renderGlossary(q){
  var dl=$("#gl");dl.innerHTML="";q=(q||"").toLowerCase();var c=0;
- GLOSSARY.forEach(function(e){if(q&&(e[0]+" "+e[1]).toLowerCase().indexOf(q)<0)return;c++;dl.appendChild(h("div",null,h("dt",{text:e[0]}),h("dd",{text:e[1]})))});
+ GLOSSARY.forEach(function(e){if(q&&(e[0]+" "+e[1]).toLowerCase().indexOf(q)<0)return;c++;
+  var dd=h("dd",{text:e[1]});
+  if(e[2]){dd.appendChild(document.createTextNode(" "));dd.appendChild(h("span",{class:"plus",title:"Meaning supported by an outside source",text:"+"}));dd.appendChild(document.createTextNode(" "));dd.appendChild(srcLinks(e[2]))}
+  dl.appendChild(h("div",null,h("dt",{text:e[0]}),dd))});
  if(!c)dl.appendChild(h("p",{class:"small",text:"No match. Not every term in the PDF is listed here."}))}
 
+function kihonView(parent,kihon){kihon.forEach(function(st){parent.appendChild(h("div",{class:"stance",text:st[0].replace(/:$/,"")}));var ul=h("ul");st[1].forEach(function(t){ul.appendChild(h("li",{text:t}))});parent.appendChild(ul)})}
 function renderFull(){
  var el=$("#full");el.innerHTML="";
  ROWS.forEach(function(row){
   var d=h("details",{id:"row-"+row.id});
   var s=h("summary");s.appendChild(h("span",{text:row.title}));
-  var cur=GRADES.filter(function(g){return g.id===state.current});
-  if(cur.length&&row.grades.indexOf(cur[0].id)>=0)s.appendChild(h("span",{class:"you",text:"my grade"}));
+  if(row.grades.indexOf(state.sel)>=0)s.appendChild(h("span",{class:"you",text:"selected"}));
   d.appendChild(s);
   var b=h("div",{class:"body"});
   b.appendChild(h("p",{class:"small",text:"PDF page "+row.page+(row.shared?". The PDF shows these two grades in one shared row.":".")}));
@@ -462,15 +601,14 @@ function renderFull(){
   if(row.ref)ku.appendChild(refBlock(row.ref,row.hl,row.refLabel||"Exact sequences",false));
   b.appendChild(ku);
   d.appendChild(b);el.appendChild(d)})}
-function kihonView(parent,kihon){kihon.forEach(function(st){parent.appendChild(h("div",{class:"stance",text:st[0].replace(/:$/,"")}));var ul=h("ul");st[1].forEach(function(t){ul.appendChild(h("li",{text:t}))});parent.appendChild(ul)})}
 
-function renderKumiteRefs(){
- var el=$("#refs");el.innerHTML="";
- ["gohon","sanbon","kihonIppon","jiyuIppon"].forEach(function(k){el.appendChild(refBlock(k,null,null,false))})}
+function renderSources(){
+ var ul=$("#sources");ul.innerHTML="";
+ Object.keys(SRC).forEach(function(k){ul.appendChild(h("li",null,h("a",{href:SRC[k][1],target:"_blank",rel:"noopener noreferrer",text:SRC[k][0]})))})}
 
-function renderAll(){renderNext();renderLadder();renderFull()}
-renderPicker();renderAll();renderKumiteRefs();renderGlossary("");
+renderChips();renderComing();renderPanel();renderFull();renderGlossary("");renderSources();
 $("#glq").addEventListener("input",function(e){renderGlossary(e.target.value)});
+window.addEventListener("hashchange",function(){var hs=(location.hash||"").replace("#","");if(hs&&gradeById[hs]&&hs!==state.sel){select(hs,false)}});
 
 </script>
 </body>

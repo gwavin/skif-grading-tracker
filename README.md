@@ -1,27 +1,23 @@
 # SKIF Ireland grading tracker
 
-A simple, no-dependency website that shows what's coming up for the next SKIF Ireland karate grading and exactly what's required, in plain English.
+A simple, no-dependency website for SKIF Ireland karate gradings. Tap a grade (shown as a belt-colour button) to see only that grade's requirements: kihon grouped by stance, kata, and kumite with the exact numbered sequences laid out underneath. Tick items as you practise them.
 
-**Live site:** https://gwavin.github.io/skif-grading-tracker/
+**Live site:** https://gwavin.github.io/skif-grading-tracker/ (add `#k5` to open a grade directly: `#k9` to `#k1`, `#d1` to `#d6`)
 
-## What it does
+## How it's put together
 
-- **My current grade** picker (saved in your browser). It starts on "Not graded yet (beginner)".
-- **Next grading** card with the kihon, kata and kumite required, plus a brief look at the grading after it.
-- **Practice ticks** for each item of the next grade (saved in your browser).
-- **How the grade names work**: kyu counts down from 9th Kyu (beginner) to 1st Kyu, then dan (black belt) counts up from 1st Dan.
-- **Full syllabus as shared**: every grade in the PDF's order and wording, with the shared 9th/8th Kyu and 2nd/1st Kyu rows kept together and their differences spelled out.
-- **Kumite sequences**: the numbered Gohon, Sanbon, Kihon Ippon and Jiyu Ippon sequences from the Kumite Syllabus pages, linked from each grade's kumite.
-- **Glossary** of the Japanese terms used in the syllabus.
+- **The SKIF Ireland grading syllabus PDF is the authority for every requirement.** It's transcribed faithfully, including the shared 9th/8th Kyu and 2nd/1st Kyu rows and their per-grade differences. The full PDF-order syllabus is at the bottom of the page.
+- Extra information from public sources is marked with a blue **+** and a source link. It never replaces PDF content. It covers belt colours, which side (left/right) some kumite is done on, plain meanings of Japanese terms, short "what examiners look for" notes, and SKIF Europe's suggested minimum times between dan gradings.
+- Sources: Bushido Karate Club (Cork) grading page and syllabus copy, Mayfield Renshukan Karate Club's SKIF grading syllabus page, SKIF Europe dan grading rules, and general Shotokan references. Where sources differ (for example other organisations use other belt colours), the page says so.
 
-## What the source PDF does not say
+## Things that are still unclear
 
-The SKIF Ireland grading syllabus PDF gives no belt colours, minimum training times or grading dates, so this site shows none. Belt colours vary by club, so check with your instructor.
-
-A couple of lines in the PDF are ambiguous and are flagged on the site as written: the 9th/8th Kyu shared kumite, and the 3rd Kyu "Examiner choice from No.1-4".
+- 3rd Kyu "Examiner choice from No.1-4": every source repeats the wording without saying which list of numbers it means.
+- Belt colours vary by club. The two Irish club sites agree with each other, but check with your instructor.
+- No published SKIF Ireland minimum time between kyu gradings was found.
 
 ## Run it
 
-Open `index.html` in a browser. There's no build step, no dependencies and no tracking. Everything is stored in your browser's localStorage.
+Open `index.html` in a browser. No build step, dependencies or tracking. Your selected grade, "next grading" and ticks live in your browser's localStorage.
 
-This is an unofficial study aid. The syllabus text is transcribed from the PDF, so check anything important with your instructor.
+An unofficial study aid. Check anything important with your instructor.
