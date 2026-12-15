@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKIF Ireland grading tracker</title>
+<meta name="description" content="What's coming up and what's required for each SKIF Ireland karate grading, in plain English.">
+<meta name="theme-color" content="#b4492d">
+<style>
+:root{--bg:#fbf6ee;--card:#fffdf9;--ink:#2b2320;--muted:#6f625b;--accent:#b4492d;--accent-soft:#f6e2d9;--green:#2f6f4f;--green-soft:#e1efe6;--line:#eadfd1;--gold:#f3e3b3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 48px}
+header h1{font-size:1.45rem;line-height:1.2;margin:8px 0 4px}
+header p{margin:0 0 12px;color:var(--muted)}
+section{margin:22px 0}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px;box-shadow:0 1px 2px rgba(80,50,30,.05)}
+.picker label{display:block;font-weight:600;margin-bottom:6px}
+select{width:100%;font:inherit;padding:11px 10px;border-radius:12px;border:1px solid #d8c9b8;background:#fff;color:var(--ink)}
+.hint{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.next{border:2px solid var(--accent);background:linear-gradient(180deg,#fff,#fff7f1)}
+.eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.next h2{font-size:1.7rem;margin:2px 0 4px}
+.rank{margin:0 0 8px}
+.chip{display:inline-block;background:var(--accent-soft);color:#7d2e18;border-radius:999px;padding:2px 10px;font-size:.82rem;margin:0 6px 6px 0}
+.chip.green{background:var(--green-soft);color:#1f5238}
+.note{background:var(--gold);border-radius:12px;padding:9px 11px;margin:10px 0;font-size:.92rem}
+.diff{background:var(--green-soft);border-radius:12px;padding:9px 11px;margin:10px 0;font-size:.92rem}
+.diff ul,.note ul{margin:4px 0 0;padding-left:18px}
+.req{margin-top:12px;border-top:1px solid var(--line);padding-top: 6px}
+.req h3{display:flex;justify-content:space-between;align-items:baseline}
+.stance{font-weight:600;margin:10px 0 2px;color:#5a3a2c}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{margin:0}
+ul.ticks label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer}
+ul.ticks input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--green)}
+ul.ticks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:#b7a999}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .25s}
+.small{font-size:.86rem;color:var(--muted)}
+button.link{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer}
+.then{margin-top:12px;background:#fff;border:1px dashed #d8c9b8;border-radius:14px;padding:11px 13px}
+.then b{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0}
+details>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-size:1.3rem;color:var(--accent);line-height:1}
+details[open]>summary::after{content:"–"}
+details>.body{padding:0 14px 12px}
+details details{background:#fff;margin:8px 0}
+.you{background:var(--accent);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 8px;margin-left:6px;font-weight:600}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.step{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 9px;font-size:.85rem;text-align:center}
+.step.dan{background:#2b2320;color:#fff;border-color:#2b2320}
+.step.cur{outline:3px solid var(--green)}
+.step.nxt{outline:3px solid var(--accent)}
+.legend{font-size:.82rem;color:var(--muted)}
+.explain li{margin:4px 0}
+.seq{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#fff}
+.seq.hl{border-color:var(--green);background:var(--green-soft)}
+.seq .no{font-weight:700}
+.seq dl{margin:4px 0 0;display:grid;grid-template-columns:78px 1fr;gap:2px 8px}
+.seq dt{color:var(--muted);font-size:.84rem}
+.seq dd{margin:0;overflow-wrap:anywhere}
+.tag{font-size:.72rem;background:var(--green);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+input[type=search]{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid #d8c9b8;margin-bottom:8px}
+.gl{margin:0}
+.gl div{padding:7px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:700}
+.gl dd{margin:0;color:#4a3f39}
+.row-title{margin:0}
+.kv{margin:8px 0}
+.kv b{display:block;color:#5a3a2c}
+.kv p{margin:2px 0}
+footer{margin-top:30px;color:var(--muted);font-size:.85rem}
+@media(min-width:600px){.wrap{padding-top:28px}header h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>SKIF Ireland grading tracker</h1>
+<p>What’s coming up and what you need to know for it, in plain English. Based on the SKIF Ireland grading syllabus PDF.</p>
+</header>
+
+<section class="card picker">
+<label for="current">My current grade</label>
+<select id="current"></select>
+<p class="hint">Pick the grade you hold now. If you’re new, leave it on “Not graded yet”. Saved on this device only.</p>
+</section>
+
+<section id="next" class="card"></section>
+
+<section>
+<h2>How the grade names work</h2>
+<div class="card explain">
+<ul>
+<li><b>Kyu</b> grades are the student grades. They <b>count down</b> from <b>9th Kyu</b> (beginner) to <b>1st Kyu</b>.</li>
+<li>After 1st Kyu comes <b>Dan</b>, the black belt grades. They <b>count up</b> from <b>1st Dan</b> (Shodan) to <b>6th Dan</b> (Rokudan) in this syllabus.</li>
+<li>So a smaller kyu number means you’re closer to black belt, and a bigger dan number means you’re further along it.</li>
+<li>Belt colours vary by club, and the PDF doesn’t give them, so check with your instructor.</li>
+</ul>
+<div class="ladder" id="ladder"></div>
+<div class="legend">Light boxes are kyu grades and dark boxes are dan grades. Green outline is your grade. Orange outline is your next grading.</div>
+</div>
+</section>
+
+<section>
+<h2>Full syllabus as shared</h2>
+<p class="small">Every grade in the PDF’s order and wording. Tap a grade to open it. Shared rows (9th/8th Kyu and 2nd/1st Kyu) are kept together, with the differences spelled out.</p>
+<div id="full"></div>
+</section>
+
+<section>
+<h2>Kumite syllabus: the numbered sequences</h2>
+<p class="small">Pages 5 and 6 of the PDF. When a grade says “No.1 &amp; No.2”, these are the sequences it means.</p>
+<div id="refs"></div>
+</section>
+
+<section>
+<h2>Japanese terms in the syllabus</h2>
+<input type="search" id="glq" placeholder="Search terms, e.g. gyaku, kick, stance" aria-label="Search terms">
+<div class="card"><dl class="gl" id="gl"></dl></div>
+<p class="small">These are short everyday meanings to help you read the syllabus. Not every technique name is listed, and your instructor’s demonstration always wins.</p>
+</section>
+
+<footer>
+<p>An unofficial study aid. The syllabus content is transcribed from the SKIF Ireland grading syllabus PDF, so check anything important with your instructor. No tracking, no accounts. Your grade and ticks are stored only in this browser.</p>
+</footer>
+</div>
+<script>
+
+var KIHON_9_8=[["Zenkutsu Dachi - Gedan Barai",["Oi-zuki","Gyaku Zuki","Jodan Age Uke","Soto Ude Uke","Uchi Ude Uke"]],["Kokutsu Dachi Kamae",["Shuto Uke"]],["Zenkutsu Dachi Kamae",["Mae Geri"]],["Kiba Dachi",["Yoko Geri Keage"]]];
+var KIHON_7=[["Zenkutsu Dachi - Gedan Barai",["Oi-zuki","Gyaku Zuki","Jodan Age Uke, Gyaku Zuki","Soto Ude Uke, Gyaku Zuki","Uchi Ude Uke, Gyaku Zuki"]],["Kokutsu Dachi Kamae",["Shuto Uke"]],["Zenkutsu Dachi Kamae",["Mae Geri","Mawashi Geri"]],["Kiba Dachi",["Yoko Geri Keage","Yoko Geri Kekomi"]]];
+var KIHON_5=[["Zenkutsu Dachi - Gedan Barai",["Sanbon-zuki (jodan, chudan, chudan)","Sanbon gyaku zuki (chudan, jodan, chudan)","Jodan Age Uke, Gyaku Zuki","Soto Ude Uke, Empi, Uraken","Uchi Ude Uke, kizami zuki, gyaku zuki"]],["Kokutsu Dachi Kamae",["Shuto Uke, nukite"]],["Zenkutsu Dachi Kamae",["Mae Geri Rengeri","Mawashi Geri"]],["Kiba Dachi",["Yoko Geri Keage","Yoko Geri Kekomi"]]];
+var KIHON_3=[["Zenkutsu Dachi - Gedan Barai",["Oi-zuki","Gyaku Zuki","Jodan Age Uke","Soto Ude Uke","Uchi Ude Uke"]],["Kokutsu Dachi Kamae",["Shuto Uke"]],["Zenkutsu Dachi Kamae",["Mae Geri","Mawashi Geri","Ushiro Geri"]],["Kiba Dachi",["Yoko Geri Keage","Yoko Geri Kekomi"]]];
+var KIHON_2_1=[["Zenkutsu Dachi - Gedan Barai",["Mae Geri, Jun-zuki","Mawashi Geri, Gyaku Zuki","Gyaku zuki, Mae Geri, Jun-zuki, Gedan Barai"]],["Zenkutsu Dachi Kamae",["Mae Geri, Mawashi Geri","Kizami Yoko Geri, Ushiro Geri"]],["Kiba Dachi",["Yoko Keage, Yoko Kekomi (same leg)","Nami Ashi"]]];
+var KIHON_D1=[["Zenkutsu Dachi - Gedan Barai",["Sanbon-zuki (jodan, chudan, chudan)","Sanbon gyaku zuki (chudan, jodan, chudan)","Jodan Age Uke, Gedan Barai, Gyaku Zuki","Soto Ude Uke, Empi, Uraken, Gyaku zuki","Uchi Ude Uke, kizami zuki, Mae Geri, gyaku zuki","Mae Geri, Mawashi geri, Gyaku zuki, gedan barai","Mae Geri, Yoko geri, Gyaku zuki, gedan barai"]],["Kokutsu Dachi Kamae",["Shuto Uke, Kizami geri, nukite"]],["Kiba Dachi",["Yoko Keage, Yoko Kekomi (switch legs)","Nami Ashi"]]];
+var KIHON_D2=[["Jiyu na Kamae",["Kizami zuki, Mae geri, Jun zuki","Age uke (Back), Mawashi Geri, Uraken, Jun zuki"]],["Fudo Dachi Gedan Barai Kamae",["Jun zuki chudan","Sanbon Zuki: Jun Zuki (fudo dachi), gyaku zuki (zen kutsu dachi), Jun Zuki (fudo dachi) (All Chudan)"]],["Zenkutsu Dachi Shomen: (Kicking with the same leg:)",["Mae Geri, Mawashi Geri","Mawashi geri, Yoko Kekomi","Mae Geri, Yoko geri, Ushiro geri"]]];
+var KIHON_D3=[["Fudo Dachi Gedan Barai Kamae",["Jun zuki chudan","Sanbon Zuki: Jun Zuki (fudo dachi), gyaku zuki (zen kutsu dachi), Jun Zuki (fudo dachi) (All Chudan)"]],["Jiyu na Kamae",["Tai Sabaki 45, Kizami zuki, gyaku zuki, Mawashi geri, Uraken, gyaku zuki","Kizami zuki, Tai Sabaki 90, Tate shuto uke, gyaku zuki"]],["Zenkutsu Dachi Shomen: (Kicking with the same leg:)",["Mae geri, Yoko geri, Ushiro geri, Mawashi geri"]]];
+var IPPON_ITEM="2 x Jodan, 2 x Chudan, 2 x Mae Geri, 1 x Yoko Geri, 1 x Mawashi Geri";
+var ROWS=[
+{id:"r98",title:"9th Kyu & 8th Kyu",grades:["k9","k8"],page:2,shared:true,kihon:KIHON_9_8,kata:["Heian Shodan.","9th Kyu: To Examiner Count.","8th Kyu: No Count."],kumite:["Gohon Kumite (5 step) – Jodan & Chudan"],ref:"gohon",hl:[1,2],unclear:"The PDF shows the kumite once, in the shared 9th/8th row. The layout suggests it applies to 8th Kyu, so it is not clear whether it is also needed at 9th Kyu. Check with your instructor."},
+{id:"r7",title:"7th Kyu",grades:["k7"],page:2,kihon:KIHON_7,kata:["Heian Nidan"],kumite:["Sanbon Kumite (3 step) – Jodan, Chudan, Mae Geri – No.1 & No.2"],ref:"sanbon",hl:[1,2]},
+{id:"r6",title:"6th Kyu",grades:["k6"],page:2,kihon:KIHON_7,kihonSame:"7th Kyu",kata:["Heian Sandan"],kumite:["Sanbon Kumite (3 step) – Jodan, Chudan, Mae Geri – No.1 & No.2 – Both Left & Right Side"],ref:"sanbon",hl:[1,2]},
+{id:"r5",title:"5th Kyu",grades:["k5"],page:2,kihon:KIHON_5,kata:["Heian Yondan"],kumite:["Kihon Ippon Kumite (Basic 1 step): "+IPPON_ITEM],ref:"kihonIppon",hl:[]},
+{id:"r4",title:"4th Kyu",grades:["k4"],page:3,kihon:KIHON_5,kihonSame:"5th Kyu",kata:["Heian Godan"],kumite:["Kihon Ippon Kumite (Basic 1 step): "+IPPON_ITEM+" – Both Left & Right Side"],ref:"kihonIppon",hl:[]},
+{id:"r3",title:"3rd Kyu",grades:["k3"],page:3,kihon:KIHON_3,kata:["Tekki Shodan"],kumite:["Kihon Ippon Kumite (Basic 1 step). Both left and right sides: Candidates Choice: "+IPPON_ITEM+" – Both Left & Right Side.","Plus Examiner choice from No.1-4 after the student has completed the above."],ref:"kihonIppon",hl:[],unclear:"The PDF says “Examiner choice from No.1-4” without saying which list of numbers (for example Jodan 1-4). Shown as written."},
+{id:"r21",title:"2nd Kyu & 1st Kyu",grades:["k2","k1"],page:3,shared:true,kihon:KIHON_2_1,kata:["2nd and 1st Kyu: Bassai Dai, Tekki Shodan"],kumite:["Jiyu Ippon Kumite (Semi-free 1 step): "+IPPON_ITEM+".","2nd Kyu: Left Side Only. 1st Kyu: Left & Right Side."],ref:"jiyuIppon",hl:[]},
+{id:"rd1",title:"1st Dan (Shodan)",grades:["d1"],page:3,kihon:KIHON_D1,kata:["Candidates Choice: Bassai Dai, Kanku Dai, Jion, Empi, Jitte.","Plus examiners choice: Heian Shodan, Heian Nidan, Heian Sandan, Heian Yondan, Heian Godan, Tekki Shodan."],kumite:["Jiyu Ippon Kumite (Semi-free 1 step): 1 x Jodan, 1 x Chudan, 1 x Mae Geri, 1 x Yoko Geri, 1 x Mawashi Geri, 1 x Ushiro Geri, 1 x Kizami Zuki, 1 x Gyaku Zuki – Both Left & Right Side.","Kime waza: Gyaku zuki."],ref:"jiyuIppon",hl:[]},
+{id:"rd2",title:"2nd Dan (Nidan)",grades:["d2"],page:4,kihon:KIHON_D2,kata:["Candidates 1st choice: Bassai Sho, Kanku Sho, Tekki Nidan, Gankaku, Hangetsu.","Candidates 2nd choice: Bassai Dai, Kanku Dai, Jion, Enpi, Jitte."],kumite:["Jiyu Kumite (Free Fighting).","Kime waza: Kizami zuki.","Female and Older Applicants: Choice of Jiyu Kumite or Shodan Jiyu Ippon Kumite."],ref:"jiyuIppon",refLabel:"For the “Shodan Jiyu Ippon Kumite” option",hl:[]},
+{id:"rd3",title:"3rd Dan (Sandan)",grades:["d3"],page:4,kihon:KIHON_D3,kata:["Candidates choice: Sochin, Nijushiho, Tekki Sandan, Chinte, Ji'in.","Plus examiners choice: Bassai Dai, Kanku Dai, Jion, Enpi, Jitte."],kumite:["Jiyu Kumite (Free Fighting).","Kime waza: Kizami zuki & Gyaku Zuki.","Female and Older Applicants: Choice of Jiyu Kumite or Shodan Jiyu Ippon Kumite."],ref:"jiyuIppon",refLabel:"For the “Shodan Jiyu Ippon Kumite” option",hl:[]},
+{id:"rd4",title:"4th Dan (Yondan)",grades:["d4"],page:4,kihonText:"Examiners Choice of Kihon",kata:["Candidates choice 2 x Toku Kata.","Thesis / Study Report."],kumite:["Jiyu Kumite (Free Fighting).","Female and Older Applicants: Choice of Jiyu Kumite or Shodan Jiyu Ippon Kumite."],ref:"jiyuIppon",refLabel:"For the “Shodan Jiyu Ippon Kumite” option",hl:[]},
+{id:"rd5",title:"5th Dan (Godan)",grades:["d5"],page:4,kihonText:"Examiners Choice of Kihon",kata:["Candidates choice 2 x Toku Kata.","Application / Bunkai.","Thesis / Study Report."],kumite:["No Kumite.","Teaching Ability."]},
+{id:"rd6",title:"6th Dan (Rokudan)",grades:["d6"],page:4,kihonText:"Examiners Choice of Kihon",kata:["Candidates choice 2 x Toku Kata.","Application / Bunkai.","Thesis / Study Report."],kumite:["No Kumite.","Teaching Ability."]}
+];
+var GRADES=[
+{id:"k9",type:"kyu",n:9,name:"9th Kyu",row:"r98",kata:["Heian Shodan – to Examiner Count"],diff:["Kata is done to the examiner’s count. (8th Kyu: no count.)"]},
+{id:"k8",type:"kyu",n:8,name:"8th Kyu",row:"r98",kata:["Heian Shodan – no count"],diff:["Kata is done with no count. (9th Kyu: to the examiner’s count.)"]},
+{id:"k7",type:"kyu",n:7,name:"7th Kyu",row:"r7"},
+{id:"k6",type:"kyu",n:6,name:"6th Kyu",row:"r6",diff:["Kihon is identical to 7th Kyu, as the PDF says.","Kumite is now on both the left and right side."]},
+{id:"k5",type:"kyu",n:5,name:"5th Kyu",row:"r5"},
+{id:"k4",type:"kyu",n:4,name:"4th Kyu",row:"r4",diff:["Kihon is identical to 5th Kyu, as the PDF says.","Kumite is now on both the left and right side."]},
+{id:"k3",type:"kyu",n:3,name:"3rd Kyu",row:"r3"},
+{id:"k2",type:"kyu",n:2,name:"2nd Kyu",row:"r21",kata:["Bassai Dai, Tekki Shodan"],kumite:["Jiyu Ippon Kumite (Semi-free 1 step): "+IPPON_ITEM+" – Left Side Only."],diff:["Kumite is the left side only. (1st Kyu: left and right sides.)"]},
+{id:"k1",type:"kyu",n:1,name:"1st Kyu",row:"r21",kata:["Bassai Dai, Tekki Shodan"],kumite:["Jiyu Ippon Kumite (Semi-free 1 step): "+IPPON_ITEM+" – Left & Right Side."],diff:["Kumite is on the left and right side. (2nd Kyu: left side only.)"]},
+{id:"d1",type:"dan",n:1,name:"1st Dan (Shodan)",row:"rd1"},
+{id:"d2",type:"dan",n:2,name:"2nd Dan (Nidan)",row:"rd2"},
+{id:"d3",type:"dan",n:3,name:"3rd Dan (Sandan)",row:"rd3"},
+{id:"d4",type:"dan",n:4,name:"4th Dan (Yondan)",row:"rd4"},
+{id:"d5",type:"dan",n:5,name:"5th Dan (Godan)",row:"rd5"},
+{id:"d6",type:"dan",n:6,name:"6th Dan (Rokudan)",row:"rd6"}
+];
+var REFS={
+gohon:{title:"Gohon Kumite – Five step sparring",pdfPage:5,cols:["Attack","Response","Counter"],seqs:[
+{no:1,a:"Jodan Oi-zuki x 5",r:"Age uke",c:"Gyaku zuki"},
+{no:2,a:"Chudan Oi zuki x 5",r:"Soto ude uke",c:"Gyaku zuki"}]},
+sanbon:{title:"Sanbon Kumite – Three step sparring",pdfPage:5,cols:["Attack","Response","Counter"],seqs:[
+{no:1,a:"Jodan, Chudan, Mae Geri",r:"Age Uke, Soto ude uke, Gedan Barai",c:"Gyaku zuki"},
+{no:2,a:"Jodan, Chudan, Mae Geri",r:"Age Uke, Uchi ude uke, Gyaku Gedan Barai",c:"Kizami zuki, Gyaku zuki"},
+{no:3,a:"Jodan, Chudan, Mae Geri",r:"Jodan Morote uke, chudan morote uke, sukui uke (All in back stance, ko kutsu dachi)",c:"Gyaku zuki (zen kutsu dachi)"}]},
+kihonIppon:{title:"Kihon Ippon Kumite – Basic one step sparring",pdfPage:5,cols:["Attack","Response","Counter"],seqs:[
+{g:"Jodan",no:1,r:"Age Uke",c:"Gyaku zuki"},
+{g:"Jodan",no:2,r:"Tate shuto uke (back stance)",c:"Shuto Uchi (Front Stance)"},
+{g:"Jodan",no:3,r:"Nagashi Uke (diagonal, feet together)",c:"Yoko Geri, Yoko Empi"},
+{g:"Jodan",no:4,r:"Juji Uke",c:"Mawashi geri, ushiro empi"},
+{g:"Jodan",no:5,r:"Age Uke",c:"Foot half back, Mae geri, Age empi"},
+{g:"Chudan",no:1,r:"Soto Ude Uke",c:"Gyaku zuki"},
+{g:"Chudan",no:2,r:"Soto Ude Uke (Inside)",c:"Yoko Empi (Kiba Dachi)"},
+{g:"Chudan",no:3,r:"Uchi Ude Uke",c:"Kizami zuki, gyaku zuki"},
+{g:"Chudan",no:4,r:"Shuto uke (back stance)",c:"Kizami geri, Nukite"},
+{g:"Chudan",no:5,r:"Empi Uke (Kiba dachi)",c:"Jodan ushiro empi"},
+{g:"Mae Geri",no:1,r:"Gedan Barai",c:"Gyaku zuki"},
+{g:"Mae Geri",no:2,r:"Gyaku Gedan Barai",c:"Kizami zuki, gyaku zuki"},
+{g:"Mae Geri",no:3,r:"Gedan Juji uke",c:"Jodan Shuto Juji Uchi"},
+{g:"Mae Geri",no:4,r:"Gedan Barai (Neko Ashi dachi, diagonal)",c:"Tate Shuto uchi, Mawashi Empi (Front stance)"},
+{g:"Mae Geri",no:5,r:"Sukui uke (Back stance)",c:"Gyaku zuki (Front stance)"},
+{g:"Mawashi Geri",no:1,r:"Jodan uchi uke (tai sabaki)",c:"Gyaku zuki"},
+{g:"Mawashi Geri",no:2,r:"Ryote tate shuto uke (Kiba Dachi)",c:"Yoko empi"},
+{g:"Mawashi Geri",no:3,r:"Jodan soto uke (Back stance, tai sabaki)",c:"Gyaku zuki (front stance)"},
+{g:"Yoko Geri Kekomi",no:1,r:"Soto ude uke",c:"Gyaku zuki"},
+{g:"Yoko Geri Kekomi",no:2,r:"Gedan haiwan uke (forearm)",c:"Jodan haito uchi"},
+{g:"Yoko Geri Kekomi",no:3,r:"Tai sabaki, gyaku gedan barai",c:"Yoko geri kekomi, Yoko empi (kiba dachi)"}]},
+jiyuIppon:{title:"Jiyu Ippon Kumite – Semi-free one step sparring",pdfPage:6,cols:["Attack","Response","Counter"],seqs:[
+{g:"Jodan",no:1,r:"Tenshin, Tai sabaki, Tate shuto uke (Inside, diagonal)",c:"Gyaku zuki"},
+{g:"Jodan",no:2,r:"Te Nagashi uke",c:"Ura zuki (same time as block)"},
+{g:"Jodan",no:3,r:"Age uke (Outside, diagonal)",c:"Kizami mawashi geri, gyaku zuki"},
+{g:"Jodan",no:4,r:"Hirate barai",c:"Teisho uchi"},
+{g:"Jodan",no:5,r:"Tobi osae uke (jump press block)",c:"Tobi geri, Uraken uchi"},
+{g:"Chudan",no:1,r:"Tenshin, Soto ude uke (45 degrees)",c:"Migi Gyaku zuki"},
+{g:"Chudan",no:2,r:"Step back, Gyaku seiryuto gedan uke",c:"Jodan Uraken uchi"},
+{g:"Chudan",no:3,r:"Tai sabaki",c:"Hidari Gyaku zuki"},
+{g:"Chudan",no:4,r:"Mae geri de-ai, Gedan barai",c:"Kizami zuki"},
+{g:"Chudan",no:5,r:"Gyaku gedan barai",c:"Jodan Ushiro mawashi geri, Osoto gari, Gedan zuki"},
+{g:"Mae geri",no:1,r:"Tenshin, Left Gedan bari (45 degrees inside)",c:"Right Gyaku zuki"},
+{g:"Mae geri",no:2,r:"Step diagonal back with left foot, Right Gedan bari (45 degrees outside)",c:"Hikite, Right Kizami zuki"},
+{g:"Mae geri",no:3,r:"Gedan Juji uke",c:"Tenshin, left Jodan Shuto Uchi"},
+{g:"Mae geri",no:4,r:"Step Forward diagonally to the left, and block right Gedan Barai in passing",c:"Turn, Gyaku zuki to opponents back"},
+{g:"Mae geri",no:5,r:"Step forward diagonally to the right, and block left sukui uke",c:"Body bar with right forearm, lift and scoop opponent."},
+{g:"Mawashi geri",no:1,r:"Tenshin, Uchi ude uke (45 degrees)",c:"Migi Gyaku zuki"},
+{g:"Mawashi geri",no:2,r:"Step forward – left gyaku zuki de-ai",c:"Tenshin, Jodan shuto uchi"},
+{g:"Mawashi geri",no:3,r:"Twist, morote tate shuto uke",c:"Mawashi geri"},
+{g:"Yoko Geri",no:1,r:"Tenshin, Soto ude uke (45 degrees)",c:"Right Gyaku zuki"},
+{g:"Yoko Geri",no:2,r:"Left haiwan uke (inside forearm)",c:"Spin, ushiro mawashi empi"},
+{g:"Yoko Geri",no:3,r:"Step back, Haiwan juji uke (hands open)",c:"Kizami tate zuki"},
+{g:"Ushiro geri",no:1,r:"Step back, left hand downward sweep",c:"Kizami mawashi zuki"},
+{g:"Ushiro geri",no:2,r:"Step back, right haiwan uke",c:"Spin into left ushiro geri"},
+{g:"Ushiro geri",no:3,r:"Slide left foot forward, right sukui uke",c:"Left hand on shoulder, alt and ashi barai"},
+{g:"Kizami zuki",no:1,r:"Dodge left, right uraken",c:"Twist into left gyaku zuki"},
+{g:"Kizami zuki",no:2,r:"Te nagashi uke + ko uchi gari (foot sweep) same time",c:"Chudan ura zuki – push away"},
+{g:"Kizami zuki",no:3,r:"Nagashi uke + Jodan ura zuki (fudo dachi)",c:"Push away"},
+{g:"Gyaku zuki",no:1,r:"Tenshin, Kizami zuki (45 degrees)",c:"Right Gyaku zuki"},
+{g:"Gyaku zuki",no:2,r:"Dodge left, right gyaku gedan barai + mawashi geri (same time)",c:"Jodan shuto uchi, step through and turn"},
+{g:"Gyaku zuki",no:3,r:"Gedan barai",c:"Uraken (same hand)"}]}
+};
+var GLOSSARY=[
+["Kyu","A student grade. Kyu grades count down: 9th Kyu is the beginner grade and 1st Kyu is the last one before black belt."],
+["Dan","A black belt grade. Dan grades count up from 1st Dan."],
+["Shodan, Nidan, Sandan, Yondan, Godan, Rokudan","The Japanese names for 1st, 2nd, 3rd, 4th, 5th and 6th Dan."],
+["Kihon","Basics: the core stances, blocks, punches and kicks."],
+["Kata","A set pattern of techniques performed against imaginary opponents."],
+["Kumite","Sparring with a partner."],
+["Gohon Kumite","Five-step sparring (gohon = five)."],
+["Sanbon Kumite","Three-step sparring (sanbon = three)."],
+["Kihon Ippon Kumite","Basic one-step sparring (ippon = one)."],
+["Jiyu Ippon Kumite","Semi-free one-step sparring (jiyu = free)."],
+["Jiyu Kumite","Free fighting."],
+["Kime waza","Finishing techniques: the decisive, focused strike."],
+["Toku Kata","A kata of the candidate’s own choice (literally “special kata”)."],
+["Bunkai","The practical application of the moves in a kata."],
+["Heian (Shodan to Godan)","The five beginner kata, done in order from 1st (Shodan) to 5th (Godan)."],
+["Tekki (Shodan, Nidan, Sandan)","A family of kata done side to side in a horse stance."],
+["Other kata names (Bassai, Kanku, Jion, Empi/Enpi, Jitte, Gankaku, Hangetsu, Sochin, Nijushiho, Chinte, Ji’in)","Named kata for higher grades. The PDF only lists them, and so does this tracker."],
+["Dachi","Stance."],
+["Zenkutsu Dachi","Front stance."],
+["Kokutsu Dachi","Back stance."],
+["Kiba Dachi","Horse-riding stance."],
+["Fudo Dachi","A firm, rooted stance."],
+["Neko Ashi Dachi","Cat stance, with weight on the back leg."],
+["Kamae","Ready posture or guard."],
+["Jiyu na Kamae","The ready posture used for free fighting."],
+["Shomen","Facing forward."],
+["Jodan, Chudan, Gedan","Upper level (head), middle level (body) and lower level."],
+["Uke","A block."],
+["Barai","A sweeping block."],
+["Gedan Barai","Downward sweeping block."],
+["Age Uke","Rising block."],
+["Soto Ude Uke","Outside forearm block."],
+["Uchi Ude Uke","Inside forearm block."],
+["Shuto Uke","Knife-hand block."],
+["Tate Shuto Uke","Knife-hand block with the hand held upright."],
+["Juji Uke","X-block (crossed hands)."],
+["Morote Uke","Double-handed (reinforced) block."],
+["Sukui Uke","Scooping block."],
+["Nagashi Uke / Te Nagashi Uke","Sweeping or flowing block that redirects the attack."],
+["Haiwan Uke","Back-of-the-forearm block."],
+["Zuki","Punch."],
+["Oi-zuki","Lunge punch: step forward and punch with the same-side hand."],
+["Gyaku Zuki","Reverse punch, with the hand opposite to the front leg."],
+["Jun-zuki","Same-side punch."],
+["Kizami Zuki","A quick jab with the front hand."],
+["Sanbon-zuki","Three punches in a row."],
+["Ura Zuki","A short, close-range punch."],
+["Tate Zuki","Vertical-fist punch."],
+["Uraken","Back-fist strike."],
+["Empi (Enpi)","Elbow strike."],
+["Nukite","Spear-hand thrust with the fingertips."],
+["Shuto Uchi","Knife-hand strike."],
+["Teisho Uchi","Palm-heel strike."],
+["Haito Uchi","Ridge-hand strike."],
+["Geri","Kick."],
+["Mae Geri","Front kick."],
+["Mawashi Geri","Roundhouse kick."],
+["Yoko Geri Keage","Side snap kick."],
+["Yoko Geri Kekomi","Side thrust kick."],
+["Ushiro Geri","Back kick."],
+["Kizami Geri","A kick with the front leg."],
+["Rengeri","Kicks done one after the other."],
+["Tobi","Jumping."],
+["Tai Sabaki","Body shifting: moving your body out of the line of attack."],
+["Tenshin","A turning body shift to evade an attack."],
+["De-ai","Meeting the attack as it arrives."],
+["Hikite","The pulling hand."],
+["Migi / Hidari","Right / left."],
+["Gyaku","Reverse or opposite."],
+["Ko Uchi Gari, Osoto Gari, Ashi Barai","Foot sweeps and takedowns."],
+["Nami Ashi","A leg technique done from Kiba Dachi. The PDF doesn’t explain it, so ask your instructor to show you."]
+];
+
+
+function $(s){return document.querySelector(s)}
+function h(tag,attrs){var e=document.createElement(tag);if(attrs){for(var k in attrs){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else if(k==="on"){for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev])}else e.setAttribute(k,attrs[k])}}
+ for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==="string"?document.createTextNode(c):c)}return e}
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var rowById={};ROWS.forEach(function(r){rowById[r.id]=r});
+var gradeIdx={};GRADES.forEach(function(g,i){gradeIdx[g.id]=i});
+var state={current:store.get("skif.current","none"),ticks:store.get("skif.ticks",{})};
+if(state.current!=="none"&&!(state.current in gradeIdx))state.current="none";
+function nextOf(cur){var i=cur==="none"?0:gradeIdx[cur]+1;return GRADES[i]||null}
+function rankText(g){
+ if(g.type==="kyu"){
+  var s="Kyu grade (a student level). Step "+(10-g.n)+" of 9 kyu grades. ";
+  if(g.n===9)s="Kyu grade, and the first grade: this is where beginners start. ";
+  if(g.n===1)s="Kyu grade, and the last one before black belt (step 9 of 9). ";
+  return s+"Kyu counts down, so a smaller number is closer to black belt. 1st Dan (black belt) is "+g.n+(g.n===1?" grading":" gradings")+" away, counting this one."
+ }
+ if(g.n===1)return "Dan grade: your first black belt level (Shodan). Dan counts up from here.";
+ return "Dan grade (black belt level), degree "+g.n+" of 6. Dan counts up from 1st Dan."
+}
+function gradeData(g){var r=rowById[g.row];return{row:r,kata:g.kata||r.kata,kumite:g.kumite||r.kumite}}
+function tickKey(g,sec,i){return g.id+":"+sec+":"+i}
+function seqCard(s,hl,showG){
+ var r=h("div",{class:"seq"+(hl?" hl":"")});
+ var title=(s.g?s.g+" ":"No. ")+(s.g?"No. ":"")+s.no;
+ var t=h("div",{class:"no",text:title});if(hl)t.appendChild(h("span",{class:"tag",text:"Needed at this grade"}));
+ r.appendChild(t);
+ var dl=h("dl");
+ if(s.a){dl.appendChild(h("dt",{text:"Attack"}));dl.appendChild(h("dd",{text:s.a}))}
+ else if(s.g){dl.appendChild(h("dt",{text:"Attack"}));dl.appendChild(h("dd",{text:s.g}))}
+ dl.appendChild(h("dt",{text:"Response"}));dl.appendChild(h("dd",{text:s.r}));
+ dl.appendChild(h("dt",{text:"Counter"}));dl.appendChild(h("dd",{text:s.c}));
+ r.appendChild(dl);return r}
+function refBlock(key,hl,label,open){
+ var ref=REFS[key];var d=h("details",{id:"ref-"+key+(label?"-x":"")});if(open)d.open=true;
+ d.appendChild(h("summary",{text:(label?label+": ":"")+ref.title}));
+ var b=h("div",{class:"body"});
+ b.appendChild(h("p",{class:"small",text:"Exactly as in the SKIF Kumite Syllabus (PDF page "+ref.pdfPage+")."}));
+ var last=null;
+ ref.seqs.forEach(function(s){
+  if(s.g&&s.g!==last){b.appendChild(h("h3",{text:"Attack: "+s.g}));last=s.g}
+  var on=hl&&hl.indexOf(s.no)>=0&&!s.g;
+  b.appendChild(seqCard(s,on))});
+ d.appendChild(b);return d}
+function gradeLabelRow(row){return row.title}
+
+function renderPicker(){
+ var sel=$("#current");sel.innerHTML="";
+ sel.appendChild(h("option",{value:"none",text:"Not graded yet (beginner)"}));
+ GRADES.forEach(function(g){sel.appendChild(h("option",{value:g.id,text:g.name}))});
+ sel.value=state.current;
+ sel.onchange=function(){state.current=sel.value;store.set("skif.current",state.current);renderAll()}}
+
+function tickList(g,sec,items,counter){
+ var ul=h("ul",{class:"ticks"});
+ items.forEach(function(txt,i){
+  var k=tickKey(g,sec,i);
+  var cb=h("input",{type:"checkbox"});cb.checked=!!state.ticks[k];
+  cb.addEventListener("change",function(){if(cb.checked)state.ticks[k]=1;else delete state.ticks[k];store.set("skif.ticks",state.ticks);updateProgress(g)});
+  cb.setAttribute("data-k",k);
+  ul.appendChild(h("li",null,h("label",null,cb,h("span",{text:txt}))))});
+ return ul}
+function totalItems(g){var d=gradeData(g);var n=0;if(d.row.kihon)d.row.kihon.forEach(function(s){n+=s[1].length});else n+=1;return n+d.kata.length+d.kumite.length}
+function doneItems(g){var n=0;for(var k in state.ticks)if(k.indexOf(g.id+":")===0)n++;return n}
+function updateProgress(g){var t=totalItems(g),d=doneItems(g);var el=$("#prog-text");if(el)el.textContent=d+" of "+t+" practised";var b=$("#prog-bar");if(b)b.style.width=(t?100*d/t:0)+"%"}
+
+function renderNext(){
+ var box=$("#next");box.innerHTML="";
+ var g=nextOf(state.current);
+ if(!g){box.className="card";box.appendChild(h("h2",{text:"You’ve reached the top of this syllabus"}));box.appendChild(h("p",{text:"6th Dan (Rokudan) is the last grade in the SKIF Ireland syllabus PDF, so there is no next grading to show."}));return}
+ box.className="card next";
+ var d=gradeData(g),row=d.row;
+ box.appendChild(h("div",{class:"eyebrow",text:"Next grading"}));
+ box.appendChild(h("h2",{text:g.name}));
+ box.appendChild(h("p",{class:"rank",text:rankText(g)}));
+ var chips=h("div");
+ chips.appendChild(h("span",{class:"chip",text:g.type==="kyu"?"Kyu grade":"Dan grade (black belt)"}));
+ if(row.shared)chips.appendChild(h("span",{class:"chip green",text:"Shared row in the PDF with "+row.title.replace(g.name,"").replace(" & ","")}));
+ box.appendChild(chips);
+ if(g.diff){var df=h("div",{class:"diff"});df.appendChild(h("b",{text:row.shared?"What differs in this grade:":"Good to know:"}));var ul=h("ul");g.diff.forEach(function(t){ul.appendChild(h("li",{text:t}))});df.appendChild(ul);box.appendChild(df)}
+ if(row.unclear)box.appendChild(h("div",{class:"note",text:"Unclear in the PDF: "+row.unclear}));
+ var pg=h("div",null,h("div",{class:"progress"},h("i",{id:"prog-bar"})),h("div",{class:"small",id:"prog-text"}));
+ box.appendChild(h("p",{class:"small",text:"What you need to show. Tick items as you practise them (saved on this device only)."}));
+ box.appendChild(pg);
+ // kihon
+ var rk=h("div",{class:"req"});rk.appendChild(h("h3",{text:"Kihon (basics)"}));
+ if(row.kihon){
+  if(row.kihonSame)rk.appendChild(h("p",{class:"small",text:"The PDF says this is identical to "+row.kihonSame+"."}));
+  var idx=0;
+  row.kihon.forEach(function(st){
+   rk.appendChild(h("div",{class:"stance",text:st[0].replace(/:$/,"")}));
+   var ul=h("ul",{class:"ticks"});
+   st[1].forEach(function(t){var k=tickKey(g,"kihon",idx++);var cb=h("input",{type:"checkbox"});cb.checked=!!state.ticks[k];
+    cb.addEventListener("change",function(){if(cb.checked)state.ticks[k]=1;else delete state.ticks[k];store.set("skif.ticks",state.ticks);updateProgress(g)});
+    ul.appendChild(h("li",null,h("label",null,cb,h("span",{text:t}))))});
+   rk.appendChild(ul)})
+ }else{rk.appendChild(tickList(g,"kihon",[row.kihonText]))}
+ box.appendChild(rk);
+ // kata
+ var rt=h("div",{class:"req"});rt.appendChild(h("h3",{text:"Kata (patterns)"}));rt.appendChild(tickList(g,"kata",d.kata));box.appendChild(rt);
+ // kumite
+ var rm=h("div",{class:"req"});rm.appendChild(h("h3",{text:"Kumite (sparring)"}));rm.appendChild(tickList(g,"kumite",d.kumite));
+ if(row.ref){rm.appendChild(refBlock(row.ref,row.hl,row.refLabel||"See the exact sequences",false));
+  if(row.hl&&row.hl.length)rm.appendChild(h("p",{class:"small",text:"“No."+row.hl.join(" & No.")+"” means those numbered sequences in the list above. Open it to see the attack, response and counter for each."}))}
+ box.appendChild(rm);
+ var rs=h("div",{class:"req"});rs.appendChild(h("button",{class:"link",on:{click:function(){for(var k in state.ticks)if(k.indexOf(g.id+":")===0)delete state.ticks[k];store.set("skif.ticks",state.ticks);renderNext()}},text:"Clear my ticks for this grade"}));
+ rs.appendChild(h("p",{class:"small",text:"The PDF doesn’t give belt colours, minimum training times or grading dates, so none are shown. Your instructor will confirm those."}));
+ box.appendChild(rs);
+ // after that
+ var n2=nextOf(g.id);
+ if(n2){var d2=gradeData(n2);var t=h("div",{class:"then"});
+  t.appendChild(h("div",{class:"small",text:"After that"}));t.appendChild(h("b",{text:n2.name}));
+  t.appendChild(h("div",{class:"small",text:rankText(n2).split(". ")[0].replace(/\.$/,"")+"."}));
+  t.appendChild(h("div",{text:"Kata: "+d2.kata.join(" ")}));
+  t.appendChild(h("div",{text:"Kumite: "+d2.kumite[0]}));
+  t.appendChild(h("button",{class:"link",on:{click:function(){var el=document.getElementById("row-"+n2.row);if(el){el.open=true;el.scrollIntoView({behavior:"smooth"})}}},text:"See "+n2.name+" in the full syllabus"}));
+  box.appendChild(t)}
+ updateProgress(g)}
+
+function renderLadder(){
+ var el=$("#ladder");el.innerHTML="";
+ var nx=nextOf(state.current);
+ GRADES.forEach(function(g){var c="step"+(g.type==="dan"?" dan":"")+(g.id===state.current?" cur":"")+(nx&&g.id===nx.id?" nxt":"");
+  el.appendChild(h("div",{class:c,text:g.type==="kyu"?g.n+" Kyu":g.n+" Dan"}))})}
+
+function renderGlossary(q){
+ var dl=$("#gl");dl.innerHTML="";q=(q||"").toLowerCase();var c=0;
+ GLOSSARY.forEach(function(e){if(q&&(e[0]+" "+e[1]).toLowerCase().indexOf(q)<0)return;c++;dl.appendChild(h("div",null,h("dt",{text:e[0]}),h("dd",{text:e[1]})))});
+ if(!c)dl.appendChild(h("p",{class:"small",text:"No match. Not every term in the PDF is listed here."}))}
+
+function renderFull(){
+ var el=$("#full");el.innerHTML="";
+ ROWS.forEach(function(row){
+  var d=h("details",{id:"row-"+row.id});
+  var s=h("summary");s.appendChild(h("span",{text:row.title}));
+  var cur=GRADES.filter(function(g){return g.id===state.current});
+  if(cur.length&&row.grades.indexOf(cur[0].id)>=0)s.appendChild(h("span",{class:"you",text:"my grade"}));
+  d.appendChild(s);
+  var b=h("div",{class:"body"});
+  b.appendChild(h("p",{class:"small",text:"PDF page "+row.page+(row.shared?". The PDF shows these two grades in one shared row.":".")}));
+  var k=h("div",{class:"kv"});k.appendChild(h("b",{text:"Kihon"}));
+  if(row.kihonText)k.appendChild(h("p",{text:row.kihonText}));
+  else if(row.kihonSame){k.appendChild(h("p",{text:"Identical to "+row.kihonSame+"."}));
+   var dd=h("details");dd.appendChild(h("summary",{text:"Show the list (same as "+row.kihonSame+")"}));var bb=h("div",{class:"body"});kihonView(bb,row.kihon);dd.appendChild(bb);k.appendChild(dd)}
+  else kihonView(k,row.kihon);
+  b.appendChild(k);
+  var ka=h("div",{class:"kv"});ka.appendChild(h("b",{text:"Kata"}));row.kata.forEach(function(t){ka.appendChild(h("p",{text:t}))});b.appendChild(ka);
+  var ku=h("div",{class:"kv"});ku.appendChild(h("b",{text:"Kumite"}));row.kumite.forEach(function(t){ku.appendChild(h("p",{text:t}))});
+  if(row.unclear)ku.appendChild(h("div",{class:"note",text:"Unclear in the PDF: "+row.unclear}));
+  if(row.ref)ku.appendChild(refBlock(row.ref,row.hl,row.refLabel||"Exact sequences",false));
+  b.appendChild(ku);
+  d.appendChild(b);el.appendChild(d)})}
+function kihonView(parent,kihon){kihon.forEach(function(st){parent.appendChild(h("div",{class:"stance",text:st[0].replace(/:$/,"")}));var ul=h("ul");st[1].forEach(function(t){ul.appendChild(h("li",{text:t}))});parent.appendChild(ul)})}
+
+function renderKumiteRefs(){
+ var el=$("#refs");el.innerHTML="";
+ ["gohon","sanbon","kihonIppon","jiyuIppon"].forEach(function(k){el.appendChild(refBlock(k,null,null,false))})}
+
+function renderAll(){renderNext();renderLadder();renderFull()}
+renderPicker();renderAll();renderKumiteRefs();renderGlossary("");
+$("#glq").addEventListener("input",function(e){renderGlossary(e.target.value)});
+
+</script>
+</body>
+</html>
